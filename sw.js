@@ -1,8 +1,10 @@
-const CACHE = 'library-v4';
+const CACHE = 'library-v5';
 const WIKI = 'library-wiki-v1';
 const ASSETS = ['./', 'index.html', 'app.css', 'app.js', 'qrcode.js', 'manifest.webmanifest', 'icon.svg',
   'warm-cool-lava.css', 'ovi-style-badge.css', 'ovi-style-badge.js', 'about.js', 'shelves/index.json', 'shelves/romanians.json'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting()));
+});
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== WIKI).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
@@ -16,7 +18,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
-  // the app: network first so updates land, cache when offline
-  e.respondWith(fetch(e.request).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return res; })
+  // the app: always the newest from the network (no stale browser cache), the saved copy only when offline
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return res; })
     .catch(() => caches.match(e.request).then(hit => hit || caches.match('index.html'))));
 });
