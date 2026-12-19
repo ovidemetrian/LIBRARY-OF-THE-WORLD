@@ -53,7 +53,7 @@
   const shelfHash = s => s.custom ? "#/" + s.id : "#/shelf/" + s.id;
 
   /* ---------- the narrator: reads every page aloud, for people who cannot read it themselves ---------- */
-  const SPEAKER = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const SPEAKER = '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="spkBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d47"/><stop offset="1" stop-color="#0c0d12"/></linearGradient><radialGradient id="spkCone" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#9aa0ad"/><stop offset=".45" stop-color="#3b3f4a"/><stop offset="1" stop-color="#121318"/></radialGradient><radialGradient id="spkCap" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".5" stop-color="#f4b322"/><stop offset="1" stop-color="#8a4a02"/></radialGradient></defs><rect x="9" y="4" width="30" height="40" rx="5" fill="url(#spkBox)" stroke="#5b5f6b" stroke-width="1"/><circle cx="24" cy="12.5" r="3.6" fill="url(#spkCone)" stroke="#6b707c" stroke-width=".8"/><circle cx="24" cy="12.5" r="1.3" fill="url(#spkCap)"/><circle cx="24" cy="29" r="11" fill="#07080b" stroke="#6b707c" stroke-width="1.2"/><circle cx="24" cy="29" r="9.3" fill="url(#spkCone)"/><circle cx="24" cy="29" r="6.4" fill="none" stroke="#000" stroke-opacity=".35" stroke-width=".8"/><circle cx="24" cy="29" r="3.4" fill="url(#spkCap)"/><circle cx="12.5" cy="7.5" r=".9" fill="#8a8f9b"/><circle cx="35.5" cy="7.5" r=".9" fill="#8a8f9b"/><circle cx="12.5" cy="40.5" r=".9" fill="#8a8f9b"/><circle cx="35.5" cy="40.5" r=".9" fill="#8a8f9b"/></svg>';
   const STOPI = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
   const N = { on: !!window.speechSynthesis, voices: [], token: 0, speaking: false, page: null, auto: false,
     rate: (store.get("library.rate") || 1), keep: !!store.get("library.keep"), pick: store.get("library.voice") || "" };
@@ -98,17 +98,19 @@
     };
     step(0);
   }
-  const listenBar = (extra) => '<div class="listen-row"><button class="listen" aria-label="Listen: read this page aloud">' + SPEAKER + '<span>Listen</span></button>' +
-    '<button class="chip mini rate" aria-label="Reading speed">' + N.rate + "×</button>" + (extra || "") + "</div>";
+  const listenBar = (extra) => '<div class="listen-row"><button class="chip mini rate" aria-label="Reading speed">' + N.rate + "×</button>" + (extra || "") + "</div>";
+  // one round black speaker key, top-left corner, opposite the OVI STYLE badge
+  const LB = document.getElementById("listen");
+  if (LB) LB.addEventListener("click", () => { if (!N.page) return; if (N.speaking) stopReading(); else narrate(N.page.getParts(), N.page.done); });
   function paintListen() {
-    const b = stage.querySelector(".listen"); if (!b) return;
-    b.classList.toggle("on", N.speaking); b.innerHTML = (N.speaking ? STOPI : SPEAKER) + "<span>" + (N.speaking ? "Stop" : "Listen") + "</span>";
+    if (!LB) return;
+    LB.classList.toggle("on", N.speaking); LB.innerHTML = N.speaking ? STOPI : SPEAKER;
+    LB.setAttribute("aria-label", N.speaking ? "Stop reading" : "Listen: read this page aloud");
   }
   // every page says what it reads: setRead(() => parts, whenDone)
   function setRead(getParts, done) {
     N.page = { getParts, done };
-    const b = stage.querySelector(".listen");
-    if (b) b.addEventListener("click", () => { if (N.speaking) stopReading(); else narrate(N.page.getParts(), N.page.done); });
+    if (LB) LB.hidden = false;
     const r = stage.querySelector(".rate");
     if (r) r.addEventListener("click", () => { const R = [0.8, 0.9, 1, 1.15, 1.3]; N.rate = R[(R.indexOf(N.rate) + 1) % R.length]; store.set("library.rate", N.rate); r.textContent = N.rate + "×"; });
     const k = stage.querySelector(".keep");
@@ -122,6 +124,7 @@
   /* ---------- drawing ---------- */
   function view(html, dir) {
     stage.querySelectorAll(".sheet,.toast").forEach(e => e.remove());
+    N.page = null; if (LB) LB.hidden = true;
     stage.innerHTML = '<section class="view' + (dir < 0 ? " from-left" : "") + '">' + html + "</section>";
     const b = stage.querySelector(".body"); if (b) b.scrollTop = 0;
   }
