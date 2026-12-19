@@ -1,4 +1,4 @@
-const CACHE = 'library-v3';
+const CACHE = 'library-v4';
 const WIKI = 'library-wiki-v1';
 const ASSETS = ['./', 'index.html', 'app.css', 'app.js', 'qrcode.js', 'manifest.webmanifest', 'icon.svg',
   'warm-cool-lava.css', 'ovi-style-badge.css', 'ovi-style-badge.js', 'about.js', 'shelves/index.json', 'shelves/romanians.json'];
