@@ -186,6 +186,49 @@
     if (!ai.prefill) toast(LANG === "ro" ? "Întrebare copiată: lipește-o în " + ai.name : "Question copied: paste it into " + ai.name);
   }
 
+  /* ---------- GGI: the Library's link to the GGI Control Panel (10lawsofai.com) ----------
+     1. Every question sent to an AI carries the GGI Code, so the AI answers on verified ground:
+        sources, the 1% doubt named, "I do not know" when it does not.
+     2. Every card's facts are sealed in a hash-chained record (ggi/ledger.json). The app redoes the
+        SHA-256 here, in the student's own browser: if a card changed after it was verified, it says so. */
+  const GGI_CODE = {
+    en: "GGI CODE v1.0 (10lawsofai.com). Safety and honesty first. Don't know? Say \"I do not know.\" Lead with the core insight. Not certain? State the 1% doubt (name what could be wrong, no invented odds). Cite sources I can check; never invent one. No guesses presented as facts, no pleasantries, no hype. Truth over politeness; brevity.",
+    ro: "CODUL GGI v1.0 (10lawsofai.com). Întâi siguranța și onestitatea. Nu știi? Spune „Nu știu.” Începe cu ideea de bază. Nu ești sigur? Spune îndoiala de 1% (numește ce ar putea fi greșit, fără procente inventate). Citează surse pe care le pot verifica; nu inventa niciuna. Fără presupuneri prezentate ca fapte, fără politețuri, fără exagerări. Adevărul înaintea politeții; pe scurt." };
+  const ggiOn = () => store.get("library.ggi") !== false;
+  const withGGI = q => ggiOn() ? GGI_CODE[LANG] + "\n\n" + q : q;
+  const sha256 = async str => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)))].map(b => b.toString(16).padStart(2, "0")).join("");
+  const cardFacts = it => JSON.stringify([it.name || "", it.lived || "", it.born || "", it.line || "", it.note || "", it.wiki || "", it.checked || ""]);
+  let LEDGER = null, CHAIN = null;
+  async function ledger() {
+    if (LEDGER) return LEDGER;
+    try { LEDGER = await (await fetch("ggi/ledger.json", { cache: "no-cache" })).json(); } catch { LEDGER = { seals: [] }; }
+    return LEDGER;
+  }
+  async function chainStatus() {   // re-check every link of the record
+    if (CHAIN) return CHAIN;
+    const L0 = await ledger(); let prev = "0".repeat(64), ok = true;
+    for (const e of L0.seals || []) {
+      const hh = await sha256([e.index, e.date, e.shelf, e.root, e.prev].join("|"));
+      if (e.prev !== prev || hh !== e.hash) { ok = false; break; }
+      prev = e.hash;
+    }
+    return (CHAIN = { ok, count: (L0.seals || []).length, last: (L0.seals || []).slice(-1)[0] || null });
+  }
+  async function sealFor(shelfId, it) {
+    if (!window.crypto || !crypto.subtle) return null;
+    const L0 = await ledger(), seal = [...(L0.seals || [])].reverse().find(e => e.shelf === shelfId && e.cards && e.cards[it.id]);
+    if (!seal) return { state: "none" };
+    const now = await sha256(cardFacts(it)), ch = await chainStatus();
+    return { state: !ch.ok ? "broken" : now === seal.cards[it.id] ? "sealed" : "changed", seal, now };
+  }
+  async function showSeal(s, it) {
+    const el = stage.querySelector("[data-seal]"); if (!el) return;
+    const r = await sealFor(s.id, it); if (!r || r.state === "none" || !stage.contains(el)) return;
+    const txt = { sealed: G("GGI sealed #", "Sigilat GGI #") + r.seal.index, changed: G("Changed since GGI seal #", "Modificată după sigiliul GGI #") + r.seal.index, broken: G("GGI record broken", "Registrul GGI e deteriorat") }[r.state];
+    el.className = "seal " + r.state;
+    el.innerHTML = ' · <a href="https://github.com/ovidemetrian/LIBRARY-OF-THE-WORLD/blob/main/ggi/ledger.json" target="_blank" rel="noopener" title="SHA-256 ' + r.now + '">' + (r.state === "sealed" ? "⛓ " : "⚠ ") + txt + "</a>";
+  }
+
   /* ---------- the gear: settings and information in one place ---------- */
   const GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10.3 2.6h3.4l.5 2.6 1.7.9 2.4-1.1 2.4 2.4-1.1 2.4.9 1.7 2.6.5v3.4l-2.6.5-.9 1.7 1.1 2.4-2.4 2.4-2.4-1.1-1.7.9-.5 2.6h-3.4l-.5-2.6-1.7-.9-2.4 1.1-2.4-2.4 1.1-2.4-.9-1.7-2.6-.5v-3.4l2.6-.5.9-1.7-1.1-2.4 2.4-2.4 2.4 1.1 1.7-.9z"/><circle cx="12" cy="12" r="3.4"/></svg>';
   const RATES = [0.8, 0.9, 1, 1.15, 1.3];
@@ -224,6 +267,9 @@
       "<h3>" + G("AI librarians", "Bibliotecarii AI") + "</h3>" +
       '<p class="gear-hint">' + G("Tick the AIs you use. Each card gets an Ask button for every one you tick, so you can ask two or three and compare. Each opens in your own app, with your own account: this library never sees or stores a password.", "Bifează AI-urile pe care le folosești. Fiecare fișă primește un buton Întreabă pentru fiecare AI bifat, ca să poți întreba două sau trei și să compari. Fiecare se deschide în aplicația ta, cu contul tău: biblioteca nu vede și nu păstrează nicio parolă.") + "</p>" +
       '<div class="aigrid">' + AIS.map(a => '<button type="button" class="aib' + (mine.includes(a.id) ? " on" : "") + '" data-ai="' + a.id + '" aria-pressed="' + mine.includes(a.id) + '"><i></i><span>' + esc(a.name) + "<small>" + (a.prefill ? G("question typed for you", "întrebarea e scrisă") : G("question copied, you paste", "întrebarea copiată, o lipești")) + "</small></span></button>").join("") + "</div>" +
+      '<div class="gear-set gear-row"><span class="gear-val"><b>' + G("Send the GGI Code with each question", "Trimite Codul GGI cu fiecare întrebare") + "</b>" +
+        G("Asks every AI to cite sources, name its 1% doubt and say \"I do not know\" instead of guessing.", "Cere fiecărui AI să citeze surse, să-și spună îndoiala de 1% și să spună „Nu știu” în loc să ghicească.") +
+        '</span><button type="button" class="tog ggi' + (ggiOn() ? " on" : "") + '" aria-pressed="' + ggiOn() + '" aria-label="GGI Code"><i></i></button></div>' +
       "<h3>" + G("Reading", "Citirea") + "</h3>" +
       '<div class="gear-set"><b>' + G("Speed", "Viteza") + '</b><div class="seg">' + RATES.map(r => '<button type="button" class="seg-b' + (r === N.rate ? " on" : "") + '" data-rate="' + r + '">' + r + "×</button>").join("") + "</div></div>" +
       '<div class="gear-set gear-row"><span class="gear-val"><b>' + G("Keep reading", "Citește mai departe") + "</b>" + G("Go on to the next card by itself, like an audiobook", "Trece singur la fișa următoare, ca o carte audio") + '</span><button type="button" class="tog' + (N.keep ? " on" : "") + '" aria-pressed="' + N.keep + '"><i></i></button></div>' +
@@ -237,6 +283,15 @@
         "BACK · SHARE · NEXT: move card to card and send what you are reading. A swipe or the arrow keys work too.",
         "MADE BY OVI badge: drag it out of the way; tap it for how the app was made."]) +
       (AB.sections || []).filter(sec => !/^How to use/.test(sec.h)).map(sec => "<h3>" + esc(sec.h) + "</h3>" + (sec.p ? [].concat(sec.p).map(p => "<p>" + esc(p) + "</p>").join("") : "") + (sec.list ? list(sec.list) : "")).join("") +
+      "<h3>" + G("GGI verification", "Verificare GGI") + "</h3>" + list(LANG === "ro" ? [
+        "Faptele fiecărei fișe sunt sigilate într-un registru înlănțuit (SHA-256, rădăcină Merkle), după standardul GGI din Panoul de control GGI.",
+        "Aplicația refăce calculul chiar pe aparatul tău: dacă o fișă a fost schimbată după verificare, scrie „Modificată după sigiliu”.",
+        "Fiecare sigiliu e legat de cel dinainte, așa că nici registrul nu poate fi rescris pe ascuns."] : [
+        "Every card's facts are sealed in a hash-chained record (SHA-256, Merkle root), following the GGI Standard from the GGI Control Panel.",
+        "The app redoes the calculation on your own device: if a card was changed after it was checked, it says \"Changed since GGI seal\".",
+        "Each seal is linked to the one before it, so the record itself cannot be quietly rewritten."]) +
+      '<p class="gear-hint ggi-status" data-chain>' + G("Checking the record…", "Se verifică registrul…") + "</p>" +
+      '<div class="gear-links"><a href="https://github.com/ovidemetrian/LIBRARY-OF-THE-WORLD/blob/main/ggi/ledger.json" target="_blank" rel="noopener">' + G("The GGI record", "Registrul GGI") + '</a><a href="https://ovidemetrian.github.io/GGI-GENIAL-GENUINE-INTELLIGENCE/" target="_blank" rel="noopener">' + G("GGI Control Panel", "Panoul de control GGI") + '</a><a href="https://10lawsofai.com" target="_blank" rel="noopener">' + G("The Ten Laws of AI", "Cele zece legi ale AI") + "</a></div>" +
       "<h3>" + G("How every card is checked", "Cum e verificată fiecare fișă") + "</h3>" + list(LANG === "ro" ? [
         "Fiecare fișă e verificată rând cu rând cu articolul ei din Wikipedia, iar data verificării apare pe fișă.",
         "Unde istoricii nu sunt de acord, fișa are o notă a bibliotecarului în loc să spună lucrurile ca sigure.",
@@ -277,6 +332,11 @@
       (ABOUT.links && ABOUT.links.length ? '' + ABOUT.links.map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>").join("") : "") + "</div>" +
       "</div></div>";
     const nb = gearSheet.querySelector(".gear-body"); if (nb) nb.scrollTop = y;
+    chainStatus().then(c => { const el = gearSheet.querySelector("[data-chain]"); if (!el) return;
+      el.className = "gear-hint ggi-status " + (c.ok ? "ok" : "bad");
+      el.textContent = !c.count ? G("No seals yet.", "Încă nu există sigilii.") : c.ok
+        ? G("⛓ Record intact: " + c.count + " seal" + (c.count > 1 ? "s" : "") + ", the latest on " + fmtDate(c.last.date) + ".", "⛓ Registru intact: " + c.count + (c.count > 1 ? " sigilii" : " sigiliu") + ", ultimul la " + fmtDate(c.last.date) + ".")
+        : G("⚠ The record does not add up: a seal was changed.", "⚠ Registrul nu se potrivește: un sigiliu a fost schimbat."); });
   }
   function openGear() { paintGear(); gearSheet.classList.add("open"); const x = gearSheet.querySelector(".gear-x"); if (x) x.focus({ preventScroll: true }); }
   let aisChanged = false;
@@ -287,6 +347,7 @@
     if (e.target === gearSheet || (t && t.classList.contains("gear-x"))) return closeGear();
     if (!t) return;
     if (t.dataset.rate) { N.rate = +t.dataset.rate; store.set("library.rate", N.rate); paintGear(); return; }
+    if (t.classList.contains("ggi")) { store.set("library.ggi", !ggiOn()); paintGear(); return; }
     if (t.classList.contains("tog")) { N.keep = !N.keep; store.set("library.keep", N.keep); paintGear(); return; }
     if (t.dataset.lang) { LANG = t.dataset.lang; store.set("library.lang", LANG); stopReading(); paintGear(); route(); paintListen(); return; }
     if (t.dataset.voice) { pickVoice(LANG, t.dataset.voice); paintGear(); return; }
@@ -367,14 +428,15 @@
       (mine.length ? mine.map(id => '<button class="chip librarian" data-ask="' + id + '">' + SPARK + L("Ask") + " " + esc(AIS.find(a => a.id === id).name) + "</button>").join("")
         : '<button class="chip librarian pickai">' + SPARK + L("Choose your AI librarians") + "</button>") +
       '<button class="chip copyq">' + L("Copy question") + "</button></div>" +
-      (it.checked ? '<p class="checked"><b>✓</b> ' + G("Checked against its Wikipedia article on ", "Verificată cu articolul ei din Wikipedia la ") + esc(fmtDate(it.checked)) + ' · <a class="report" href="' + esc(reportUrl(s, it)) + '">' + G("Report an error", "Semnalează o greșeală") + "</a></p>" : "") +
+      (it.checked ? '<p class="checked"><b>✓</b> ' + G("Checked against its Wikipedia article on ", "Verificată cu articolul ei din Wikipedia la ") + esc(fmtDate(it.checked)) + '<span data-seal></span> · <a class="report" href="' + esc(reportUrl(s, it)) + '">' + G("Report an error", "Semnalează o greșeală") + "</a></p>" : "") +
       "</div>" +
       keys({ t: prev ? "Back" : "Shelf" }, { t: "Share" }, { t: next ? "Next" : "Done", glow: !next }), dir);
     bindKeys({ go: () => go(prev ? shelfHash(s) + "/" + prev.id : shelfHash(s)) },
       { go: () => share(it.name, it.name + ": " + it.line, base() + shelfHash(s) + "/" + it.id) },
       { go: () => go(next ? shelfHash(s) + "/" + next.id : shelfHash(s)) });
-    stage.querySelector(".copyq").addEventListener("click", () => copy(ask, "Question copied: paste it into any AI"));
-    stage.querySelectorAll("[data-ask]").forEach(b => b.addEventListener("click", () => askAI(b.dataset.ask, ask)));
+    stage.querySelector(".copyq").addEventListener("click", () => copy(withGGI(ask), "Question copied: paste it into any AI"));
+    stage.querySelectorAll("[data-ask]").forEach(b => b.addEventListener("click", () => askAI(b.dataset.ask, withGGI(ask))));
+    showSeal(s, it);
     const pk = stage.querySelector(".pickai"); if (pk) pk.addEventListener("click", () => { openGear(); const h = [...gearSheet.querySelectorAll("h3")].find(x => /AI/.test(x.textContent)); if (h) h.scrollIntoView({ block: "start" }); });
     const wk = it.wiki ? wiki(it.wiki) : Promise.resolve();
     const nameLang = it.nameLang || s.nameLang || "en-US";
