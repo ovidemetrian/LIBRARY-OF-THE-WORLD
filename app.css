@@ -116,18 +116,20 @@ textarea{height:34cqw;resize:none}
 .chip.keep.on{background:var(--navy);border-color:#7fb0ff;box-shadow:0 0 2cqw rgba(108,198,255,.55)}
 .reading{background:rgba(255,210,63,.16);box-shadow:0 0 0 .5cqw rgba(255,210,63,.16);border-radius:1.2cqw;transition:background .3s}
 
-/* LISTEN: one big round black key, right under the OVI STYLE badge, in thumb reach */
-#listen{position:fixed;top:48px;right:12px;z-index:30;width:66px;height:66px;padding:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;
+/* READ: one big round black key with 🔊, right under the OVI STYLE badge, in thumb reach */
+#listen{position:fixed;top:48px;right:12px;z-index:30;width:74px;height:74px;padding:0;border-radius:50%;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;
   background:radial-gradient(circle at 35% 28%,#3a3c44 0%,#16171c 45%,#000 100%);border:1px solid rgba(255,255,255,.24);
   box-shadow:0 5px 0 #000,0 8px 16px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .08s,box-shadow .08s}
 #listen[hidden]{display:none}
 #listen:active{transform:translateY(4px);box-shadow:0 1px 0 #000,0 2px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
-#listen svg{width:42px;height:42px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+#listen .ico{font-size:28px;line-height:1;display:block;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+#listen .ico svg{width:24px;height:24px;display:block;color:#ffd27a}
+#listen b{font:800 11px/1 var(--sans);letter-spacing:.2em;padding-left:.2em;color:#ffe7b8}
 #listen.on{box-shadow:0 5px 0 #000,0 0 18px rgba(244,179,34,.85),0 0 34px rgba(255,90,90,.45),inset 0 1px 0 rgba(255,255,255,.18);animation:breathe 1.6s ease-in-out infinite}
-#listen.on svg{width:26px;height:26px;color:#ffd27a}
 
 /* GEAR: settings and information, under the speaker */
-#gear{position:fixed;top:128px;right:21px;z-index:30;width:48px;height:48px;padding:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:#ffe7b8;
+#gear{position:fixed;top:136px;right:25px;z-index:30;width:48px;height:48px;padding:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:#ffe7b8;
   background:radial-gradient(circle at 35% 28%,#3a3c44 0%,#16171c 45%,#000 100%);border:1px solid rgba(255,255,255,.24);
   box-shadow:0 4px 0 #000,0 6px 12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .08s,box-shadow .08s}
 #gear:active{transform:translateY(3px);box-shadow:0 1px 0 #000,0 2px 5px rgba(0,0,0,.5)}
