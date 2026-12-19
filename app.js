@@ -237,16 +237,44 @@
         "BACK · SHARE · NEXT: move card to card and send what you are reading. A swipe or the arrow keys work too.",
         "MADE BY OVI badge: drag it out of the way; tap it for how the app was made."]) +
       (AB.sections || []).filter(sec => !/^How to use/.test(sec.h)).map(sec => "<h3>" + esc(sec.h) + "</h3>" + (sec.p ? [].concat(sec.p).map(p => "<p>" + esc(p) + "</p>").join("") : "") + (sec.list ? list(sec.list) : "")).join("") +
-      "<h3>" + G("Credits", "Mulțumiri") + "</h3>" + list(LANG === "ro" ? [
-        "Design: Ovi Demetrian · Media Content Delivery LLC, Phoenix.",
-        "Claude: contribuitor principal și curator al primului raft.",
-        "Răspunsurile din butoanele Întreabă vin de la AI-ul pe care îl alegi tu; verifică-le mereu cu sursele.",
-        "Rezumate: Wikipedia, text sub licența CC BY-SA 4.0. Fiecare fișă își numește sursele."] : [
-        "Design: Ovi Demetrian · Media Content Delivery LLC, Phoenix.",
-        "Claude: main contributor, and curator of the first shelf.",
-        "Answers from the Ask buttons come from the AI you choose; always check them against the sources.",
-        "Summaries: Wikipedia, text under CC BY-SA 4.0. Every card names its own sources."]) +
-      (ABOUT.links && ABOUT.links.length ? '<div class="gear-links">' + ABOUT.links.map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>").join("") + "</div>" : "") +
+      "<h3>" + G("How every card is checked", "Cum e verificată fiecare fișă") + "</h3>" + list(LANG === "ro" ? [
+        "Fiecare fișă e verificată rând cu rând cu articolul ei din Wikipedia, iar data verificării apare pe fișă.",
+        "Unde istoricii nu sunt de acord, fișa are o notă a bibliotecarului în loc să spună lucrurile ca sigure.",
+        "Niciun fapt nu se sprijină pe cuvântul unui AI. Răspunsurile din butoanele Întreabă pot greși: verifică-le mereu cu sursele."] : [
+        "Every card is checked line by line against its Wikipedia article, and the date of that check is shown on the card.",
+        "Where historians disagree, the card carries a librarian's note instead of telling it as settled.",
+        "No fact rests on an AI's word. Answers from the Ask buttons can be wrong: always check them against the sources."]) +
+      "<h3>" + G("Corrections", "Corecturi") + "</h3>" + list(LANG === "ro" ? [
+        "Fiecare fișă are un link Semnalează o greșeală, care deschide un e-mail cu fișa deja completată.",
+        "Corecturile se fac de obicei în câteva zile, iar data verificării de pe fișă se actualizează."] : [
+        "Every card has a Report an error link that opens an email with the card already filled in.",
+        "Corrections are usually made within a few days, and the check date on the card is updated."]) +
+      "<h3>" + G("Privacy", "Confidențialitate") + "</h3>" + list(LANG === "ro" ? [
+        "Fără conturi, fără reclame, fără urmărire și fără statistici de vizitare.",
+        "Setările și rafturile tale rămân doar pe aparatul tău.",
+        "Când apeși Întreabă, întrebarea pleacă la AI-ul ales, în contul tău, după regulile lui."] : [
+        "No accounts, no ads, no tracking and no visitor statistics.",
+        "Your settings and shelves stay on your device only.",
+        "When you press Ask, the question goes to the AI you chose, in your own account, under that AI's own rules."]) +
+      "<h3>" + G("Licence", "Licență") + "</h3>" + list(LANG === "ro" ? [
+        "Rezumatele vin din Wikipedia, sub licența CC BY-SA 4.0, cu link spre articolul întreg.",
+        "Textul fișelor poate fi folosit liber la școală, cu menționarea Bibliotecii lumii."] : [
+        "Summaries come from Wikipedia under CC BY-SA 4.0, with a link to the full article.",
+        "Card text may be used freely in schools, credited to The Library of the World."]) +
+      "<h3>" + G("Accessibility", "Accesibilitate") + "</h3>" + list(LANG === "ro" ? [
+        "Orice pagină poate fi citită cu voce, cu viteza și vocea alese de tine.",
+        "Merge cu tastatura și cu cititoarele de ecran; textul se mărește odată cu ecranul."] : [
+        "Any page can be read aloud, at the speed and in the voice you choose.",
+        "Works with a keyboard and screen readers; text scales with the screen."]) +
+      "<h3>" + G("Credits and contact", "Mulțumiri și contact") + "</h3>" + list(LANG === "ro" ? [
+        "Curator și design: Ovi Demetrian · Media Content Delivery LLC, Phoenix.",
+        "Construită cu ajutorul unui AI; fiecare fapt e verificat cu sursele listate pe fișă.",
+        "Contact și corecturi: " + CONTACT] : [
+        "Curated and designed by Ovi Demetrian · Media Content Delivery LLC, Phoenix.",
+        "Built with AI assistance; every fact is checked against the sources listed on its card.",
+        "Contact and corrections: " + CONTACT]) +
+      '<div class="gear-links"><a href="https://github.com/ovidemetrian/LIBRARY-OF-THE-WORLD/issues" target="_blank" rel="noopener">' + G("Corrections on GitHub", "Corecturi pe GitHub") + "</a>" +
+      (ABOUT.links && ABOUT.links.length ? '' + ABOUT.links.map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>").join("") : "") + "</div>" +
       "</div></div>";
     const nb = gearSheet.querySelector(".gear-body"); if (nb) nb.scrollTop = y;
   }
@@ -313,11 +341,16 @@
       () => { if (N.keep && first) { N.auto = true; go(shelfHash(s) + "/" + first.id); } });
   }
 
+  const fmtDate = iso => { try { return new Date(iso + "T12:00:00").toLocaleDateString(LANG === "ro" ? "ro-RO" : "en-GB", { day: "numeric", month: "long", year: "numeric" }); } catch { return iso; } };
+  const CONTACT = "ovidemetrian@gmail.com";
+  const reportUrl = (s, it) => "mailto:" + CONTACT + "?subject=" + encodeURIComponent("Correction: " + it.name + " (Library of the World)") +
+    "&body=" + encodeURIComponent("Card: " + it.name + " (" + (s.title || "") + ")\nWhat is wrong:\n\nA source that shows the correct fact:\n\nLink to this card: " + base() + shelfHash(s) + "/" + it.id + "\n");
   function card(s, it, dir) {
     const f = s.fields[it.field] || { label: "", color: "blue" };
     const i = it.n, prev = s.items[i - 1], next = s.items[i + 1];
     const wikiUrl = it.wiki ? "https://en.wikipedia.org/wiki/" + encodeURIComponent(it.wiki.replace(/ /g, "_")) : "";
-    const links = (wikiUrl ? [{ label: "Wikipedia", url: wikiUrl }] : []).concat(it.links || [],
+    const roUrl = it.wiki ? "https://ro.wikipedia.org/w/index.php?search=" + encodeURIComponent(it.name) + "&go=Go" : "";
+    const links = (wikiUrl ? [{ label: "Wikipedia" + (LANG === "ro" ? " (EN)" : ""), url: wikiUrl }] : []).concat(roUrl ? [{ label: LANG === "ro" ? "Wikipedia (RO)" : "Wikipedia (Romanian)", url: roUrl }] : [], it.links || [],
       it.books ? [{ label: "Their books · Open Library", url: "https://openlibrary.org/search?author=" + encodeURIComponent(it.name) }] : []).filter(l => safeUrl(l.url));
     const ask = LANG === "ro"
       ? "Ești bibliotecar de școală. În cuvinte simple, pentru un elev, spune-mi cine a fost " + it.name + (it.lived ? " (" + it.lived + ")" : "") +
@@ -333,7 +366,9 @@
       "<h3>" + L("Read the source") + "</h3><div class=\"chips\">" + links.map(l => '<a class="chip" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + BOOK + esc(l.label) + "</a>").join("") +
       (mine.length ? mine.map(id => '<button class="chip librarian" data-ask="' + id + '">' + SPARK + L("Ask") + " " + esc(AIS.find(a => a.id === id).name) + "</button>").join("")
         : '<button class="chip librarian pickai">' + SPARK + L("Choose your AI librarians") + "</button>") +
-      '<button class="chip copyq">' + L("Copy question") + "</button></div></div>" +
+      '<button class="chip copyq">' + L("Copy question") + "</button></div>" +
+      (it.checked ? '<p class="checked"><b>✓</b> ' + G("Checked against its Wikipedia article on ", "Verificată cu articolul ei din Wikipedia la ") + esc(fmtDate(it.checked)) + ' · <a class="report" href="' + esc(reportUrl(s, it)) + '">' + G("Report an error", "Semnalează o greșeală") + "</a></p>" : "") +
+      "</div>" +
       keys({ t: prev ? "Back" : "Shelf" }, { t: "Share" }, { t: next ? "Next" : "Done", glow: !next }), dir);
     bindKeys({ go: () => go(prev ? shelfHash(s) + "/" + prev.id : shelfHash(s)) },
       { go: () => share(it.name, it.name + ": " + it.line, base() + shelfHash(s) + "/" + it.id) },
