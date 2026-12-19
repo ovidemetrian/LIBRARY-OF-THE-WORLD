@@ -156,3 +156,20 @@ textarea{height:34cqw;resize:none}
 .tog i{position:absolute;top:1cqw;left:1cqw;width:6.8cqw;height:6.8cqw;border-radius:50%;background:#cfc4b3;transition:left .2s,background .2s}
 .tog.on{background:var(--navy);border-color:#7fb0ff;box-shadow:0 0 2cqw rgba(108,198,255,.55)}
 .tog.on i{left:8cqw;background:#fff}
+
+/* READ key: press-and-hold feedback, no long-press menu */
+#listen{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#listen.holding{box-shadow:0 1px 0 #000,0 0 0 4px rgba(108,198,255,.55),0 0 22px rgba(108,198,255,.6);transform:translateY(4px);transition:box-shadow .65s,transform .08s}
+
+/* gear: settings + everything about the library */
+.gear-lead{font-size:3.2cqw;color:var(--dim);margin:2.4cqw 0 0}
+.gear-set{margin:0 0 3cqw}
+.gear-set > b,.gear-val b{display:block;font:800 3cqw/1.2 var(--sans);letter-spacing:.06em;color:#fff;margin-bottom:1.4cqw}
+.gear-body ul{margin:0;padding-left:4.5cqw}
+.gear-body li{font-size:3.1cqw;line-height:1.45;margin:0 0 1.6cqw}
+.gear-body li::marker{color:var(--yellow)}
+.gear-body p{font-size:3.1cqw}
+.gear-links{display:flex;flex-wrap:wrap;gap:1.6cqw}
+.gear-links a{padding:1.6cqw 2.8cqw;border:1px solid rgba(255,255,255,.4);border-radius:2cqw;text-decoration:none;font-size:2.8cqw;background:rgba(255,255,255,.08)}
+.gear-credit{margin-top:5cqw !important;text-align:center;font-size:2.7cqw !important;color:#ffffffb0}
+.gear-credit b{color:#fff}
