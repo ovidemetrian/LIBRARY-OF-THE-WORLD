@@ -15,6 +15,38 @@
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
+  /* ---------- languages: the whole interface follows the chosen language ---------- */
+  const LANGS = { en: { name: "English", tag: "en-US", wiki: "en" }, ro: { name: "Română", tag: "ro-RO", wiki: "ro" } };
+  let LANG = LANGS[store.get("library.lang")] ? store.get("library.lang") : "en";
+  const RO = {
+    "Library of the World": "Biblioteca lumii", "The Library of the World": "Biblioteca lumii",
+    "Home": "Acasă", "Share shelf": "Trimite raftul", "Start": "Începe", "Back": "Înapoi", "Shelf": "Raft", "Share": "Trimite", "Next": "Înainte", "Done": "Gata",
+    "Info": "Info", "Open shelf": "Deschide raftul", "Quiz": "Test", "Close": "Închide", "Send": "Trimite", "Copy": "Copiază", "Make link": "Fă linkul", "Open it": "Deschide",
+    "Send score": "Trimite scorul", "Again": "Din nou", "Open card": "Deschide fișa", "Make a shelf": "Fă un raft",
+    "cards": "fișe", "Question": "Întrebarea", "Shelves": "Rafturi", "Your shelves": "Rafturile tale", "Read the source": "Citește sursa",
+    "Librarian's note": "Nota bibliotecarului", "Librarian's notes": "Notele bibliotecarului", "Copy question": "Copiază întrebarea",
+    "Who is it?": "Cine este?", "Your score": "Scorul tău", "Librarian level.": "Nivel de bibliotecar.", "Good shelf reader.": "Cititor bun de rafturi.",
+    "Every card is a door: go read a few and try again.": "Fiecare fișă e o ușă: citește câteva și încearcă din nou.",
+    "Loading the Wikipedia summary…": "Se încarcă rezumatul din Wikipedia…",
+    "The Wikipedia summary needs a connection. The source link below still works when you are back online.": "Rezumatul din Wikipedia are nevoie de internet. Linkul sursei de mai jos merge când revii online.",
+    "From Wikipedia · text under CC BY-SA 4.0 · ": "Din Wikipedia · text sub licența CC BY-SA 4.0 · ", "read the full article": "citește articolul întreg",
+    "Not yet on Romanian Wikipedia: here is the English summary.": "Încă nu există în Wikipedia românească: iată rezumatul în engleză.",
+    "Link copied": "Link copiat", "Question copied: paste it into any AI": "Întrebare copiată: lipește-o în orice AI",
+    "This browser has no voice. Try Chrome or Safari.": "Browserul acesta nu are voce. Încearcă Chrome sau Safari.",
+    "Reading aloud is not available in this browser": "Citirea cu voce nu merge în acest browser",
+    "No voice for this language on this device": "Nu există voce pentru această limbă pe acest aparat",
+    "Add at least one card: name | line | link": "Adaugă cel puțin o fișă: nume | rând | link",
+    "Stop reading": "Oprește citirea", "Read this page aloud": "Citește pagina cu voce", "Settings and information": "Setări și informații",
+    "Choose your AI librarians": "Alege-ți bibliotecarii AI", "Ask": "Întreabă",
+    "Science & medicine": "Știință și medicină", "Engineering & space": "Inginerie și spațiu", "Maths, physics & computing": "Matematică, fizică și informatică",
+    "Arts, letters & music": "Arte, litere și muzică", "Sport & screen": "Sport și ecran", "Shelf 01": "Raftul 01",
+    "Romanians who changed the world": "Români care au schimbat lumea",
+    "Your shelf": "Raftul tău", "Make a shelf for your class": "Fă un raft pentru clasa ta", "Shelf title": "Titlul raftului", "Cards": "Fișe"
+  };
+  const L = str => (LANG === "ro" && RO[str]) || str;
+  document.documentElement.lang = LANG;
+  const langTag = () => LANGS[LANG].tag;
+
   const LAMP = '<svg class="lamp" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="fl" cx=".5" cy=".6" r=".5"><stop offset="0" stop-color="#fff6c2"/><stop offset=".5" stop-color="#ffb02e"/><stop offset="1" stop-color="#f06a0a" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="24" r="16" fill="url(#fl)"/><path d="M32 12c4 6 5 10 0 16-5-6-4-10 0-16z" fill="#ffd36a"/><path d="M22 34h20l-3 6H25z" fill="#d97a06"/><path d="M14 42h36c0 8-8 12-18 12s-18-4-18-12z" fill="#0d2a78" stroke="#f4b322" stroke-width="2"/><rect x="24" y="54" width="16" height="4" rx="2" fill="#74091c"/></svg>';
   const ROOM = [["Wikipedia", "https://www.wikipedia.org/"], ["Project Gutenberg", "https://www.gutenberg.org/"], ["Wikisource", "https://wikisource.org/"],
     ["Open Library", "https://openlibrary.org/"], ["Internet Archive", "https://archive.org/"], ["Europeana", "https://www.europeana.eu/"], ["Library of Congress", "https://www.loc.gov/collections/"]];
@@ -56,7 +88,7 @@
   const SPEAKER = '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="spkBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d47"/><stop offset="1" stop-color="#0c0d12"/></linearGradient><radialGradient id="spkCone" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#9aa0ad"/><stop offset=".45" stop-color="#3b3f4a"/><stop offset="1" stop-color="#121318"/></radialGradient><radialGradient id="spkCap" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".5" stop-color="#f4b322"/><stop offset="1" stop-color="#8a4a02"/></radialGradient></defs><rect x="9" y="4" width="30" height="40" rx="5" fill="url(#spkBox)" stroke="#5b5f6b" stroke-width="1"/><circle cx="24" cy="12.5" r="3.6" fill="url(#spkCone)" stroke="#6b707c" stroke-width=".8"/><circle cx="24" cy="12.5" r="1.3" fill="url(#spkCap)"/><circle cx="24" cy="29" r="11" fill="#07080b" stroke="#6b707c" stroke-width="1.2"/><circle cx="24" cy="29" r="9.3" fill="url(#spkCone)"/><circle cx="24" cy="29" r="6.4" fill="none" stroke="#000" stroke-opacity=".35" stroke-width=".8"/><circle cx="24" cy="29" r="3.4" fill="url(#spkCap)"/><circle cx="12.5" cy="7.5" r=".9" fill="#8a8f9b"/><circle cx="35.5" cy="7.5" r=".9" fill="#8a8f9b"/><circle cx="12.5" cy="40.5" r=".9" fill="#8a8f9b"/><circle cx="35.5" cy="40.5" r=".9" fill="#8a8f9b"/></svg>';
   const STOPI = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
   const N = { on: !!window.speechSynthesis, voices: [], token: 0, speaking: false, page: null, auto: false,
-    rate: (store.get("library.rate") || 1), keep: !!store.get("library.keep"), pick: store.get("library.voice") || "" };
+    rate: (store.get("library.rate") || 1), keep: !!store.get("library.keep"), picks: store.get("library.voices") || { en: store.get("library.voice") || "" } };
   function loadVoices() { if (!N.on) return; N.voices = speechSynthesis.getVoices() || []; }
   if (N.on) { loadVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", loadVoices); }
   // the best-sounding voice for a language: natural / neural / premium voices first
@@ -72,13 +104,17 @@
     const L = lang.toLowerCase(), base = L.split("-")[0];
     return N.voices.filter(v => v.lang && v.lang.toLowerCase().replace("_", "-").startsWith(base)).sort((a, b) => voiceScore(b) - voiceScore(a) || (b.lang.toLowerCase() === L) - (a.lang.toLowerCase() === L));
   }
-  function englishVoice() { const list = voicesFor("en-US"); return list.find(v => v.name === N.pick) || list[0] || null; }
+  // the chosen voice for a language (each language remembers its own)
+  function voiceFor(lang) { const k = String(lang).slice(0, 2), list = voicesFor(LANGS[k] ? LANGS[k].tag : lang); return list.find(v => v.name === N.picks[k]) || list[0] || null; }
+  function pickVoice(k, name) { N.picks[k] = name; store.set("library.voices", N.picks); }
+  function englishVoice() { return voiceFor("en"); }
+  const SAMPLE = { en: "This is how I read.", ro: "Așa citesc eu." };
   const sentences = t => (String(t).replace(/\s+/g, " ").trim().match(/[^.!?;]+[.!?;]+["')\]]*\s*|[^.!?;]+$/g) || []).map(x => x.trim()).filter(Boolean);
   function stopReading() { N.token++; N.speaking = false; N.auto = false; if (N.on) speechSynthesis.cancel(); markReading(null); paintListen(); }
   function markReading(sel) { stage.querySelectorAll(".reading").forEach(e => e.classList.remove("reading")); if (sel) { const el = stage.querySelector(sel); if (el) { el.classList.add("reading"); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } } }
   // parts: [{ text, lang?, el? }] read one sentence at a time (long utterances get cut off on some phones)
   function narrate(parts, done) {
-    if (!N.on) { toast("This browser has no voice. Try Chrome or Safari."); return; }
+    if (!N.on) { toast(L("This browser has no voice. Try Chrome or Safari.")); return; }
     speechSynthesis.cancel();
     const my = ++N.token, queue = [];
     parts.forEach(p => sentences(p.text).forEach(t => queue.push({ t, lang: p.lang || "en-US", el: p.el })));
@@ -88,7 +124,7 @@
       if (my !== N.token) return;
       if (i >= queue.length) { N.speaking = false; markReading(null); paintListen(); if (done) done(); return; }
       const q = queue[i], u = new SpeechSynthesisUtterance(q.t);
-      const v = q.lang.startsWith("en") ? en : (voicesFor(q.lang)[0] || en);
+      const v = q.lang.startsWith("en") ? en : (voiceFor(q.lang) || en);
       if (v) { u.voice = v; u.lang = v.lang; } else u.lang = q.lang;
       u.rate = N.rate; u.pitch = 1;
       u.onstart = () => { if (my === N.token) markReading(q.el); };
@@ -104,10 +140,10 @@
   const LB = document.getElementById("listen");
   // tap: read / stop · press and hold: next voice (plays a short sample)
   function nextVoice() {
-    if (!N.on) return toast("Reading aloud is not available in this browser");
-    const list = voicesFor("en-US").slice(0, 8); if (!list.length) return toast("No English voice on this device");
-    const cur = englishVoice(), nx = list[(list.indexOf(cur) + 1) % list.length];
-    N.pick = nx.name; store.set("library.voice", N.pick); stopReading(); toast("Voice: " + nx.name); narrate([{ text: "This is how I read." }]);
+    if (!N.on) return toast(L("Reading aloud is not available in this browser"));
+    const list = voicesFor(langTag()).slice(0, 12); if (!list.length) return toast(L("No voice for this language on this device"));
+    const cur = voiceFor(LANG), nx = list[(list.indexOf(cur) + 1) % list.length];
+    pickVoice(LANG, nx.name); stopReading(); toast((LANG === "ro" ? "Voce: " : "Voice: ") + nx.name); narrate([{ text: SAMPLE[LANG], lang: langTag() }]);
   }
   if (LB) {
     let holdT = null, held = false;
@@ -121,13 +157,33 @@
     if (!LB) return;
     LB.classList.toggle("on", N.speaking);
     LB.innerHTML = N.speaking ? '<span class="ico">' + STOPI + "</span><b>STOP</b>" : '<span class="ico" aria-hidden="true">🔊</span><b>READ</b>';
-    LB.setAttribute("aria-label", N.speaking ? "Stop reading" : "Read this page aloud");
+    LB.setAttribute("aria-label", L(N.speaking ? "Stop reading" : "Read this page aloud"));
   }
   // every page says what it reads: setRead(() => parts, whenDone)
   function setRead(getParts, done) {
     N.page = { getParts, done };
     if (LB) LB.hidden = false;
     paintListen();
+  }
+
+  /* ---------- AI librarians: the student picks which AIs to ask; none is chosen for them ---------- */
+  // prefill: the AI opens with the question already typed. The question is always copied too, so a paste works everywhere.
+  const AIS = [
+    { id: "claude", name: "Claude", url: q => "https://claude.ai/new?q=" + q, prefill: true },
+    { id: "chatgpt", name: "ChatGPT", url: q => "https://chatgpt.com/?q=" + q, prefill: true },
+    { id: "gemini", name: "Gemini", url: () => "https://gemini.google.com/app", prefill: false },
+    { id: "grok", name: "Grok", url: q => "https://grok.com/?q=" + q, prefill: true },
+    { id: "meta", name: "Meta AI", url: () => "https://www.meta.ai/", prefill: false },
+    { id: "perplexity", name: "Perplexity", url: q => "https://www.perplexity.ai/search?q=" + q, prefill: true },
+    { id: "copilot", name: "Copilot", url: q => "https://copilot.microsoft.com/?q=" + q, prefill: true },
+    { id: "lechat", name: "Le Chat", url: q => "https://chat.mistral.ai/chat?q=" + q, prefill: true },
+    { id: "deepseek", name: "DeepSeek", url: () => "https://chat.deepseek.com/", prefill: false }];
+  const myAIs = () => (store.get("library.ais") || []).filter(id => AIS.some(a => a.id === id));
+  function askAI(id, question) {
+    const ai = AIS.find(a => a.id === id); if (!ai) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(question).catch(() => {});
+    window.open(ai.url(encodeURIComponent(question)), "_blank", "noopener");
+    if (!ai.prefill) toast(LANG === "ro" ? "Întrebare copiată: lipește-o în " + ai.name : "Question copied: paste it into " + ai.name);
   }
 
   /* ---------- the gear: settings and information in one place ---------- */
@@ -138,27 +194,65 @@
   gearSheet.className = "gear-sheet"; gearSheet.setAttribute("role", "dialog"); gearSheet.setAttribute("aria-modal", "true"); gearSheet.setAttribute("aria-label", "Settings and information");
   document.body.append(gearSheet);
   let ABOUT = {}; try { ABOUT = JSON.parse(document.getElementById("about").textContent); } catch {}
+  const ABOUT_RO = {
+    tagline: "O bibliotecă pentru fiecare elev, din fiecare țară: rafturi cu oameni și idei care merită cunoscute, făcute să treacă de la un elev la altul. Fiecare fișă arată spre sursele ei: biblioteca te trimite la cărțile adevărate, nu le copiază niciodată.",
+    sections: [
+      { h: "Ce promite bibliotecarul", list: ["Linkuri spre cărți, niciodată copii: rezumatele vin direct din Wikipedia, cu licența afișată.", "Afirmațiile disputate sunt marcate cu o notă a bibliotecarului, nu spuse ca sigure.", "Fără conturi, fără urmărire, fără reclame. Rafturile tale rămân pe aparatul tău.", "Sala de lectură arată spre biblioteci gratuite și legale unde stau cărțile însele."] },
+      { h: "Cum a fost făcută", p: ["O aplicație web progresivă: o instalezi din meniul browserului și se deschide ca o aplicație, cu biblioteca păstrată pentru citit offline.", "Primul raft, Români care au schimbat lumea, a pornit de la o întrebare despre Gogu Constantinescu, fondatorul sonicității, pe care o listă făcută de un AI îl uitase."] },
+      { h: "Urmează", list: ["Rafturi din fiecare țară și materie, de la profesori și elevi.", "Fișele în limba română, lângă cele în engleză.", "Naratorul citind cărți întregi din domeniul public."] }]
+  };
+  const G = (en, ro) => LANG === "ro" ? ro : en;
+  function voiceList() {
+    if (!N.on) return '<p class="gear-val">' + G("Reading aloud is not available in this browser.", "Citirea cu voce nu merge în acest browser.") + "</p>";
+    const list = voicesFor(langTag()).slice(0, 12), cur = voiceFor(LANG);
+    if (!list.length) return '<p class="gear-val">' + G("This device has no voice for English yet. Voices can be added in the phone settings, under text-to-speech.", "Aparatul acesta nu are încă voce în română. Poți adăuga voci din setările telefonului, la „text în vorbire”.") + "</p>";
+    return '<div class="vlist">' + list.map(v => '<div class="vrow' + (v === cur ? " on" : "") + '"><button type="button" class="vpick" data-voice="' + esc(v.name) + '"><i></i><span>' + esc(v.name) + "</span></button>" +
+      '<button type="button" class="vplay" data-play="' + esc(v.name) + '" aria-label="' + G("Hear ", "Ascultă ") + esc(v.name) + '">▶</button></div>').join("") + "</div>" +
+      '<p class="gear-hint">' + G("Shortcut: press and hold the 🔊 READ key to step through these voices.", "Scurtătură: ține apăsat butonul 🔊 READ ca să treci prin aceste voci.") + "</p>";
+  }
   function paintGear() {
-    const v = englishVoice();
+    const keep = gearSheet.querySelector(".gear-body"), y = keep ? keep.scrollTop : 0;
+    const AB = LANG === "ro" ? ABOUT_RO : ABOUT, mine = myAIs();
     const list = arr => "<ul>" + arr.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
-    gearSheet.innerHTML = '<div class="gear-box"><div class="gear-head"><h2>Settings &amp; info</h2><button type="button" class="gear-x" aria-label="Close">✕</button></div><div class="gear-body">' +
-      (ABOUT.tagline ? '<p class="gear-lead">' + esc(ABOUT.tagline) + "</p>" : "") +
-      '<h3>Settings</h3>' +
-      '<div class="gear-set"><b>Reading speed</b><div class="seg">' + RATES.map(r => '<button type="button" class="seg-b' + (r === N.rate ? " on" : "") + '" data-rate="' + r + '">' + r + "×</button>").join("") + "</div></div>" +
-      '<div class="gear-set gear-row"><span class="gear-val"><b>Keep reading</b>Go on to the next card by itself, like an audiobook</span><button type="button" class="tog' + (N.keep ? " on" : "") + '" aria-pressed="' + N.keep + '" aria-label="Keep reading"><i></i></button></div>' +
-      '<div class="gear-set"><span class="gear-val"><b>Voice</b>' + (N.on ? "Now: " + esc(v ? v.name : "device default") + ". To change it, press and hold the 🔊 READ key." : "Reading aloud is not available in this browser.") + "</span></div>" +
-      '<h3>The keys</h3>' + list([
+    document.documentElement.lang = LANG;
+    gearSheet.setAttribute("aria-label", L("Settings and information"));
+    gearSheet.innerHTML = '<div class="gear-box"><div class="gear-head"><h2>' + G("Settings &amp; info", "Setări și info") + '</h2><button type="button" class="gear-x" aria-label="' + L("Close") + '">✕</button></div><div class="gear-body">' +
+      (AB.tagline ? '<p class="gear-lead">' + esc(AB.tagline) + "</p>" : "") +
+      "<h3>" + G("Language", "Limba") + '</h3><div class="seg two">' + Object.keys(LANGS).map(k => '<button type="button" class="seg-b' + (k === LANG ? " on" : "") + '" data-lang="' + k + '">' + LANGS[k].name + "</button>").join("") + "</div>" +
+      '<p class="gear-hint">' + G("Changes the whole app: menus, buttons, this page, the reading voice and the Wikipedia summaries. Cards in Romanian are coming next.", "Schimbă toată aplicația: meniuri, butoane, această pagină, vocea de citire și rezumatele din Wikipedia. Fișele în română urmează.") + "</p>" +
+      "<h3>" + G("Voice", "Vocea") + "</h3>" + voiceList() +
+      "<h3>" + G("AI librarians", "Bibliotecarii AI") + "</h3>" +
+      '<p class="gear-hint">' + G("Tick the AIs you use. Each card gets an Ask button for every one you tick, so you can ask two or three and compare. Each opens in your own app, with your own account: this library never sees or stores a password.", "Bifează AI-urile pe care le folosești. Fiecare fișă primește un buton Întreabă pentru fiecare AI bifat, ca să poți întreba două sau trei și să compari. Fiecare se deschide în aplicația ta, cu contul tău: biblioteca nu vede și nu păstrează nicio parolă.") + "</p>" +
+      '<div class="aigrid">' + AIS.map(a => '<button type="button" class="aib' + (mine.includes(a.id) ? " on" : "") + '" data-ai="' + a.id + '" aria-pressed="' + mine.includes(a.id) + '"><i></i><span>' + esc(a.name) + "<small>" + (a.prefill ? G("question typed for you", "întrebarea e scrisă") : G("question copied, you paste", "întrebarea copiată, o lipești")) + "</small></span></button>").join("") + "</div>" +
+      "<h3>" + G("Reading", "Citirea") + "</h3>" +
+      '<div class="gear-set"><b>' + G("Speed", "Viteza") + '</b><div class="seg">' + RATES.map(r => '<button type="button" class="seg-b' + (r === N.rate ? " on" : "") + '" data-rate="' + r + '">' + r + "×</button>").join("") + "</div></div>" +
+      '<div class="gear-set gear-row"><span class="gear-val"><b>' + G("Keep reading", "Citește mai departe") + "</b>" + G("Go on to the next card by itself, like an audiobook", "Trece singur la fișa următoare, ca o carte audio") + '</span><button type="button" class="tog' + (N.keep ? " on" : "") + '" aria-pressed="' + N.keep + '"><i></i></button></div>' +
+      "<h3>" + G("The keys", "Butoanele") + "</h3>" + list(LANG === "ro" ? [
+        "🔊 READ: apasă ca să asculți pagina, apasă din nou ca să oprești. Ține apăsat ca să schimbi vocea.",
+        "⚙ Rotița: setări și tot ce trebuie știut despre bibliotecă.",
+        "ÎNAPOI · TRIMITE · ÎNAINTE: treci de la o fișă la alta și trimite ce citești. Merge și cu o glisare.",
+        "Insigna MADE BY OVI: o poți muta din drum; apas-o ca să vezi cum a fost făcută aplicația."] : [
         "🔊 READ: tap to hear the page, tap again to stop. Press and hold to change the voice.",
         "⚙ This gear: settings and everything about the library.",
         "BACK · SHARE · NEXT: move card to card and send what you are reading. A swipe or the arrow keys work too.",
         "MADE BY OVI badge: drag it out of the way; tap it for how the app was made."]) +
-      (ABOUT.sections || []).map(sec => "<h3>" + esc(sec.h) + "</h3>" + (sec.p ? [].concat(sec.p).map(p => "<p>" + esc(p) + "</p>").join("") : "") + (sec.list ? list(sec.list) : "")).join("") +
-      (ABOUT.links && ABOUT.links.length ? '<h3>Links</h3><div class="gear-links">' + ABOUT.links.map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>").join("") + "</div>" : "") +
-      (ABOUT.credit ? '<p class="gear-credit">' + ABOUT.credit + "</p>" : "") +
+      (AB.sections || []).filter(sec => !/^How to use/.test(sec.h)).map(sec => "<h3>" + esc(sec.h) + "</h3>" + (sec.p ? [].concat(sec.p).map(p => "<p>" + esc(p) + "</p>").join("") : "") + (sec.list ? list(sec.list) : "")).join("") +
+      "<h3>" + G("Credits", "Mulțumiri") + "</h3>" + list(LANG === "ro" ? [
+        "Design: Ovi Demetrian · Media Content Delivery LLC, Phoenix.",
+        "Claude: contribuitor principal și curator al primului raft.",
+        "Răspunsurile din butoanele Întreabă vin de la AI-ul pe care îl alegi tu; verifică-le mereu cu sursele.",
+        "Rezumate: Wikipedia, text sub licența CC BY-SA 4.0. Fiecare fișă își numește sursele."] : [
+        "Design: Ovi Demetrian · Media Content Delivery LLC, Phoenix.",
+        "Claude: main contributor, and curator of the first shelf.",
+        "Answers from the Ask buttons come from the AI you choose; always check them against the sources.",
+        "Summaries: Wikipedia, text under CC BY-SA 4.0. Every card names its own sources."]) +
+      (ABOUT.links && ABOUT.links.length ? '<div class="gear-links">' + ABOUT.links.map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>").join("") + "</div>" : "") +
       "</div></div>";
+    const nb = gearSheet.querySelector(".gear-body"); if (nb) nb.scrollTop = y;
   }
   function openGear() { paintGear(); gearSheet.classList.add("open"); const x = gearSheet.querySelector(".gear-x"); if (x) x.focus({ preventScroll: true }); }
-  function closeGear() { gearSheet.classList.remove("open"); }
+  let aisChanged = false;
+  function closeGear() { gearSheet.classList.remove("open"); if (aisChanged) { aisChanged = false; if (/^#\/(shelf|s)\//.test(location.hash)) route(); } }
   if (GB) { GB.innerHTML = GEAR; GB.addEventListener("click", openGear); }
   gearSheet.addEventListener("click", e => {
     const t = e.target.closest("button");
@@ -166,6 +260,10 @@
     if (!t) return;
     if (t.dataset.rate) { N.rate = +t.dataset.rate; store.set("library.rate", N.rate); paintGear(); return; }
     if (t.classList.contains("tog")) { N.keep = !N.keep; store.set("library.keep", N.keep); paintGear(); return; }
+    if (t.dataset.lang) { LANG = t.dataset.lang; store.set("library.lang", LANG); stopReading(); paintGear(); route(); paintListen(); return; }
+    if (t.dataset.voice) { pickVoice(LANG, t.dataset.voice); paintGear(); return; }
+    if (t.dataset.play) { const v = N.voices.find(x => x.name === t.dataset.play); if (!v) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(SAMPLE[LANG]); u.voice = v; u.lang = v.lang; u.rate = N.rate; speechSynthesis.speak(u); return; }
+    if (t.dataset.ai) { const m = myAIs(), id = t.dataset.ai; store.set("library.ais", m.includes(id) ? m.filter(x => x !== id) : m.concat(id)); aisChanged = true; paintGear(); return; }
     });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && gearSheet.classList.contains("open")) closeGear(); });
 
@@ -176,16 +274,16 @@
     stage.innerHTML = '<section class="view' + (dir < 0 ? " from-left" : "") + '">' + html + "</section>";
     const b = stage.querySelector(".body"); if (b) b.scrollTop = 0;
   }
-  const top = right => '<div class="top"><a class="brand" href="#/">' + "Library of the World" + "</a>" + (right ? '<span class="count">' + right + "</span>" : "") + "</div>";
-  const keys = (l, m, r) => '<div class="keys">' + [l, m, r].map((k, i) => k ? '<button class="key ' + ["cherry", "amber", "navy"][i] + (k.glow ? " glow" : "") + '" data-k="' + i + '"' + (k.off ? " disabled" : "") + ">" + esc(k.t) + "</button>" : "<span></span>").join("") + "</div>";
+  const top = right => '<div class="top"><a class="brand" href="#/">' + L("Library of the World") + "</a>" + (right ? '<span class="count">' + esc(L(right)) + "</span>" : "") + "</div>";
+  const keys = (l, m, r) => '<div class="keys">' + [l, m, r].map((k, i) => k ? '<button class="key ' + ["cherry", "amber", "navy"][i] + (k.glow ? " glow" : "") + '" data-k="' + i + '"' + (k.off ? " disabled" : "") + ">" + esc(L(k.t)) + "</button>" : "<span></span>").join("") + "</div>";
   function bindKeys(l, m, r) { stage.querySelectorAll(".key").forEach(b => b.addEventListener("click", () => { const k = [l, m, r][+b.dataset.k]; if (k && k.go && !k.off) k.go(); })); }
 
   function home() {
     const list = Object.values(shelves).map(s => '<button class="shelf" data-go="#/shelf/' + esc(s.id) + '"><span class="spine">' + esc(s.shelf.replace("Shelf ", "")) + "</span><span><b>" + esc(s.title) + "</b><small>" + s.items.length + " cards · every one linked to its sources</small></span></button>").join("");
     const mine = (store.get("library.mine") || []).slice(0, 5).map(m => '<button class="shelf" data-go="' + esc(m.hash) + '"><span class="spine">✎</span><span><b>' + esc(m.title) + "</b><small>Your shelf · " + m.count + " cards</small></span></button>").join("");
-    view(top() + '<div class="body">' + listenBar('<button class="chip mini voice" aria-label="Change the reading voice">Voice</button>') + '<h1 data-r="title">' + LAMP + "The Library of the World</h1>" +
-      '<p class="lead" data-r="lead">For every student, in every country. Shelves of people and ideas worth knowing, each card pointing to its sources so you read the real thing. Claude is the librarian: ask it about any card, then check what it says.</p>' +
-      "<h3>Shelves</h3>" + list + (mine ? "<h3>Your shelves</h3>" + mine : "") +
+    view(top() + '<div class="body">' + listenBar('<button class="chip mini voice" aria-label="Change the reading voice">Voice</button>') + '<h1 data-r="title">' + LAMP + L("The Library of the World") + "</h1>" +
+      '<p class="lead" data-r="lead">' + G("For every student, in every country. Shelves of people and ideas worth knowing, each card pointing to its sources so you read the real thing. Pick your AI librarians in ⚙, ask them about any card, then check what they say.", "Pentru fiecare elev, din fiecare țară. Rafturi cu oameni și idei care merită cunoscute, fiecare fișă arătând spre sursele ei, ca să citești lucrul adevărat. Alege-ți bibliotecarii AI din ⚙, întreabă-i despre orice fișă, apoi verifică ce spun.") + '</p>' +
+      "<h3>" + L("Shelves") + "</h3>" + list + (mine ? "<h3>" + L("Your shelves") + "</h3>" + mine : "") +
       '<button class="shelf" data-go="#/make"><span class="spine">+</span><span><b>Your country, your topic</b><small>Make the next shelf and send it to your class</small></span></button>' +
       "<h3>The world's reading room</h3><p class=\"hint\">Free, legal libraries where the books themselves live. Public-domain books open in full; newer ones you can borrow or find.</p><div class=\"chips\">" + ROOM.map(r => '<a class="chip" href="' + r[1] + '" target="_blank" rel="noopener">' + BOOK + esc(r[0]) + "</a>").join("") + "</div>" +
       '<div class="row2"><button class="tile" data-go="#/make"><b>Make a shelf</b><small>Your own topic, names and links, sent as one link to your class.</small></button>' +
@@ -194,7 +292,7 @@
       keys({ t: "Info" }, { t: "Open shelf", glow: true }, { t: "Quiz" }));
     bindGo();
     bindKeys({ go: openGear }, { go: () => go("#/shelf/romanians") }, { go: () => go("#/quiz/romanians") });
-    setRead(() => [{ text: "The Library of the World.", el: '[data-r="title"]' }, { text: stage.querySelector('[data-r="lead"]').textContent, el: '[data-r="lead"]' },
+    setRead(() => [{ text: L("The Library of the World") + ".", lang: langTag(), el: '[data-r="title"]' }, { text: stage.querySelector('[data-r="lead"]').textContent.replace("⚙", G("the gear", "rotiță")), lang: langTag(), el: '[data-r="lead"]' },
       { text: "Shelves: " + Object.values(shelves).map(x => x.title + ", " + x.items.length + " cards").join(". ") + ". Press Open shelf to begin, and the READ key on any card to hear it." }]);
   }
   function openInfo() { const b = document.getElementById("badge"); b.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); }
@@ -203,10 +301,10 @@
   function catalog(s, dir) {
     const groups = {};
     s.items.forEach(it => (groups[it.field] = groups[it.field] || []).push(it));
-    const html = Object.keys(groups).map(f => "<h3>" + esc((s.fields[f] || {}).label || f) + '</h3><ul class="cat">' +
+    const html = Object.keys(groups).map(f => "<h3>" + esc(L((s.fields[f] || {}).label || f)) + '</h3><ul class="cat">' +
       groups[f].map(it => '<li><button data-go="' + esc(shelfHash(s) + "/" + it.id) + '"><span>' + esc(it.name) + "</span><em>" + esc(it.lived || "") + "</em></button></li>").join("") + "</ul>").join("");
-    view(top(s.items.length + " cards") + '<div class="body">' + listenBar('<button class="chip mini keep' + (N.keep ? " on" : "") + '" aria-pressed="' + N.keep + '">Keep reading</button>') + '<span class="tag yellow">' + esc(s.shelf) + '</span><h2 data-r="t">' + esc(s.title) + '</h2><p class="lead" data-r="i">' + esc(s.intro) + "</p>" + html +
-      (s.notes ? "<h3>Librarian's notes</h3>" + s.notes.map(n => '<p class="hint"><b>' + esc(n.name) + ".</b> " + esc(n.text) + ' <a href="' + esc(safeUrl(n.url)) + '" target="_blank" rel="noopener">Source</a></p>').join("") : "") + "</div>" +
+    view(top(s.items.length + " " + L("cards")) + '<div class="body">' + listenBar('<button class="chip mini keep' + (N.keep ? " on" : "") + '" aria-pressed="' + N.keep + '">Keep reading</button>') + '<span class="tag yellow">' + esc(L(s.shelf)) + '</span><h2 data-r="t">' + esc(L(s.title)) + '</h2><p class="lead" data-r="i">' + esc(s.intro) + "</p>" + html +
+      (s.notes ? "<h3>" + L("Librarian's notes") + "</h3>" + s.notes.map(n => '<p class="hint"><b>' + esc(n.name) + ".</b> " + esc(n.text) + ' <a href="' + esc(safeUrl(n.url)) + '" target="_blank" rel="noopener">Source</a></p>').join("") : "") + "</div>" +
       keys({ t: "Home" }, { t: "Share shelf" }, { t: "Start", glow: true }), dir);
     bindGo();
     const first = s.items[0];
@@ -221,30 +319,37 @@
     const wikiUrl = it.wiki ? "https://en.wikipedia.org/wiki/" + encodeURIComponent(it.wiki.replace(/ /g, "_")) : "";
     const links = (wikiUrl ? [{ label: "Wikipedia", url: wikiUrl }] : []).concat(it.links || [],
       it.books ? [{ label: "Their books · Open Library", url: "https://openlibrary.org/search?author=" + encodeURIComponent(it.name) }] : []).filter(l => safeUrl(l.url));
-    const ask = "You are a school librarian. In plain words for a student, tell me who " + it.name + (it.lived ? " (" + it.lived + ")" : "") +
-      " was and why they matter. Give sources I can check, and say clearly what historians dispute or what you are not sure of.";
-    view(top((i + 1) + " / " + s.items.length) + '<div class="body">' + listenBar('<button class="chip mini keep' + (N.keep ? " on" : "") + '" aria-pressed="' + N.keep + '">Keep reading</button>') + '<span class="tag ' + esc(f.color) + '">' + esc(f.label) + "</span>" +
+    const ask = LANG === "ro"
+      ? "Ești bibliotecar de școală. În cuvinte simple, pentru un elev, spune-mi cine a fost " + it.name + (it.lived ? " (" + it.lived + ")" : "") +
+        " și de ce contează. Dă-mi surse pe care le pot verifica și spune clar ce contestă istoricii sau de ce nu ești sigur. Răspunde în română."
+      : "You are a school librarian. In plain words for a student, tell me who " + it.name + (it.lived ? " (" + it.lived + ")" : "") +
+        " was and why they matter. Give sources I can check, and say clearly what historians dispute or what you are not sure of.";
+    const mine = myAIs();
+    view(top((i + 1) + " / " + s.items.length) + '<div class="body">' + listenBar('<button class="chip mini keep' + (N.keep ? " on" : "") + '" aria-pressed="' + N.keep + '">Keep reading</button>') + '<span class="tag ' + esc(f.color) + '">' + esc(L(f.label)) + "</span>" +
       '<div class="card-name" data-r="n">' + esc(it.name) + '</div><div class="meta" data-r="m">' + esc([it.lived, it.born].filter(Boolean).join(" · ")) + "</div>" +
       '<p data-r="l">' + esc(it.line) + "</p>" +
-      (it.note ? '<div class="note" data-r="o"><b>Librarian\'s note</b><p>' + esc(it.note) + "</p></div>" : "") +
-      (it.wiki ? '<div class="panel wiki"><p class="from">Loading the Wikipedia summary…</p></div>' : "") +
-      "<h3>Read the source</h3><div class=\"chips\">" + links.map(l => '<a class="chip" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + BOOK + esc(l.label) + "</a>").join("") +
-      '<a class="chip librarian" href="https://claude.ai/new?q=' + encodeURIComponent(ask) + '" target="_blank" rel="noopener">' + SPARK + "Ask the librarian</a>" +
-      '<button class="chip copyq">Copy question</button></div></div>' +
+      (it.note ? '<div class="note" data-r="o"><b>' + L("Librarian's note") + '</b><p>' + esc(it.note) + "</p></div>" : "") +
+      (it.wiki ? '<div class="panel wiki"><p class="from">' + L("Loading the Wikipedia summary…") + '</p></div>' : "") +
+      "<h3>" + L("Read the source") + "</h3><div class=\"chips\">" + links.map(l => '<a class="chip" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + BOOK + esc(l.label) + "</a>").join("") +
+      (mine.length ? mine.map(id => '<button class="chip librarian" data-ask="' + id + '">' + SPARK + L("Ask") + " " + esc(AIS.find(a => a.id === id).name) + "</button>").join("")
+        : '<button class="chip librarian pickai">' + SPARK + L("Choose your AI librarians") + "</button>") +
+      '<button class="chip copyq">' + L("Copy question") + "</button></div></div>" +
       keys({ t: prev ? "Back" : "Shelf" }, { t: "Share" }, { t: next ? "Next" : "Done", glow: !next }), dir);
     bindKeys({ go: () => go(prev ? shelfHash(s) + "/" + prev.id : shelfHash(s)) },
       { go: () => share(it.name, it.name + ": " + it.line, base() + shelfHash(s) + "/" + it.id) },
       { go: () => go(next ? shelfHash(s) + "/" + next.id : shelfHash(s)) });
     stage.querySelector(".copyq").addEventListener("click", () => copy(ask, "Question copied: paste it into any AI"));
+    stage.querySelectorAll("[data-ask]").forEach(b => b.addEventListener("click", () => askAI(b.dataset.ask, ask)));
+    const pk = stage.querySelector(".pickai"); if (pk) pk.addEventListener("click", () => { openGear(); const h = [...gearSheet.querySelectorAll("h3")].find(x => /AI/.test(x.textContent)); if (h) h.scrollIntoView({ block: "start" }); });
     const wk = it.wiki ? wiki(it.wiki) : Promise.resolve();
     const nameLang = it.nameLang || s.nameLang || "en-US";
     setRead(() => {
-      const w = stage.querySelector(".wiki p:not(.from)");
+      const w = stage.querySelector(".wiki p[data-lang]");
       return [{ text: it.name + ".", lang: nameLang, el: '[data-r="n"]' },
         { text: spokenDates(it.lived) + (it.born ? ". " + it.born : "") + ".", el: '[data-r="m"]' },
         { text: it.line, el: '[data-r="l"]' }]
         .concat(it.note ? [{ text: "Librarian's note: " + it.note, el: '[data-r="o"]' }] : [])
-        .concat(w ? [{ text: "From Wikipedia: " + w.textContent, el: ".wiki" }] : []);
+        .concat(w ? [{ text: G("From Wikipedia: ", "Din Wikipedia: ") + w.textContent, lang: w.dataset.lang || "en-US", el: ".wiki" }] : []);
     }, () => { if (N.keep && next) { N.auto = true; go(shelfHash(s) + "/" + next.id); } else if (N.keep) narrate([{ text: "That was the last card on this shelf." }]); });
     if (N.auto) { N.auto = false; Promise.race([wk, new Promise(r => setTimeout(r, 2500))]).then(() => { if (location.hash.endsWith("/" + it.id)) narrate(N.page.getParts(), N.page.done); }); }
   }
@@ -252,13 +357,27 @@
   async function wiki(title) {
     const box = stage.querySelector(".wiki"); if (!box) return;
     const put = (html) => { const b = stage.querySelector(".wiki"); if (b) b.innerHTML = html; };
+    const summary = async (host, t) => (await fetch("https://" + host + ".wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(t.replace(/ /g, "_")))).json();
+    const want = LANGS[LANG].wiki, key = want + ":" + title;
     try {
-      const d = wikiCache[title] || await (await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title.replace(/ /g, "_")))).json();
+      let d = wikiCache[key], fellBack = false;
+      if (!d && want !== "en") {
+        try {
+          const ll = await (await fetch("https://en.wikipedia.org/w/api.php?action=query&prop=langlinks&lllang=" + want + "&format=json&origin=*&titles=" + encodeURIComponent(title))).json();
+          const pg = Object.values((ll.query && ll.query.pages) || {})[0], lt = pg && pg.langlinks && pg.langlinks[0] && pg.langlinks[0]["*"];
+          if (lt) { d = await summary(want, lt); d._lang = LANGS[LANG].tag; }
+        } catch {}
+        if (!d || !d.extract) { d = null; fellBack = true; }
+      }
+      if (!d) { d = wikiCache["en:" + title] || await summary("en", title); d._lang = "en-US"; }
       if (!d || d.type === "disambiguation" || !d.extract) throw 0;
-      wikiCache[title] = d;
-      put("<p>" + esc(d.extract) + '</p><p class="from">From Wikipedia · text under CC BY-SA 4.0 · <a href="' + esc(safeUrl((d.content_urls && d.content_urls.mobile && d.content_urls.mobile.page) || "https://en.wikipedia.org/wiki/" + title)) + '" target="_blank" rel="noopener">read the full article</a></p>');
-    } catch { put('<p class="from">The Wikipedia summary needs a connection. The source link below still works when you are back online.</p>'); }
+      wikiCache[key] = d; if (fellBack) d._fell = true;
+      const url = safeUrl((d.content_urls && d.content_urls.mobile && d.content_urls.mobile.page) || "https://en.wikipedia.org/wiki/" + title);
+      put((d._fell && want !== "en" ? '<p class="from">' + L("Not yet on Romanian Wikipedia: here is the English summary.") + "</p>" : "") +
+        '<p data-lang="' + esc(d._lang || "en-US") + '">' + esc(d.extract) + '</p><p class="from">' + L("From Wikipedia · text under CC BY-SA 4.0 · ") + '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + L("read the full article") + "</a></p>");
+    } catch { put('<p class="from">' + L("The Wikipedia summary needs a connection. The source link below still works when you are back online.") + "</p>"); }
   }
+
 
   // "1881–1965" is read as "1881 to 1965", "b. 1952" as "born 1952"
   const spokenDates = d => String(d || "").replace(/^b\.\s*/, "born ").replace(/\s*[–-]\s*/, " to ");
@@ -278,8 +397,8 @@
     const q = quiz;
     if (q.i >= q.pool.length) {
       const msg = "I scored " + q.right + "/" + q.pool.length + " on \"" + s.title + "\" in the Library of the World. Your turn:";
-      view(top("Quiz") + '<div class="body"><span class="tag yellow">Your score</span><div class="score">' + q.right + " / " + q.pool.length + "</div>" +
-        '<p class="lead">' + (q.right >= 8 ? "Librarian level." : q.right >= 5 ? "Good shelf reader." : "Every card is a door: go read a few and try again.") + "</p></div>" +
+      view(top("Quiz") + '<div class="body"><span class="tag yellow">' + L("Your score") + '</span><div class="score">' + q.right + " / " + q.pool.length + "</div>" +
+        '<p class="lead">' + L(q.right >= 8 ? "Librarian level." : q.right >= 5 ? "Good shelf reader." : "Every card is a door: go read a few and try again.") + "</p></div>" +
         keys({ t: "Shelf" }, { t: "Send score", glow: true }, { t: "Again" }), dir);
       bindKeys({ go: () => go(shelfHash(s)) }, { go: () => share("Library quiz", msg, base() + "#/quiz/" + s.id) }, { go: () => { startQuiz(s); quizView(s); } });
       return;
@@ -287,7 +406,7 @@
     const it = q.pool[q.i];
     const others = shuffle(s.items.filter(x => x !== it)).slice(0, 3);
     const opts = shuffle([it].concat(others));
-    view(top("Question " + (q.i + 1) + " / " + q.pool.length) + '<div class="body">' + listenBar() + '<span class="tag blue">Who is it?</span><p class="q-line" data-r="q">' + esc(mask(it.line, it.name)) + '</p><div class="opts">' +
+    view(top(L("Question") + " " + (q.i + 1) + " / " + q.pool.length) + '<div class="body">' + listenBar() + '<span class="tag blue">' + L("Who is it?") + '</span><p class="q-line" data-r="q">' + esc(mask(it.line, it.name)) + '</p><div class="opts">' +
       opts.map(o => '<button class="opt" data-id="' + esc(o.id) + '">' + esc(o.name) + "</button>").join("") + "</div></div>" +
       keys({ t: "Shelf" }, { t: "Open card", off: true }, { t: "Next", off: true }), dir);
     const done = () => { q.answered = false; q.i++; quizView(s); };
@@ -348,7 +467,7 @@
     const ok = () => toast(msg);
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, () => prompt("Copy this:", t)); else prompt("Copy this:", t);
   }
-  function toast(m) { stage.querySelectorAll(".toast").forEach(e => e.remove()); const d = document.createElement("div"); d.className = "toast"; d.textContent = m; stage.append(d); setTimeout(() => d.remove(), 2200); }
+  function toast(m) { stage.querySelectorAll(".toast").forEach(e => e.remove()); const d = document.createElement("div"); d.className = "toast"; d.textContent = L(m); stage.append(d); setTimeout(() => d.remove(), 2200); }
 
   /* ---------- routing ---------- */
   function route() {
