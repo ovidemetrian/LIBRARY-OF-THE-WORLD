@@ -1,0 +1,12 @@
+{
+  "standard": "GGI",
+  "version": "1.0",
+  "spec": "https://10lawsofai.com",
+  "product": "The Library of the World",
+  "level": "L3",
+  "code_location": "Every question the Library sends to an AI carries the GGI Code v1.0 (it can be turned off in Settings).",
+  "verification": "Every card is checked line by line against its Wikipedia article; disputed points carry a librarian's note. Each card's facts are sealed with SHA-256 in a hash-chained record, and the app re-checks the seal in the reader's browser.",
+  "record_export": "https://github.com/ovidemetrian/LIBRARY-OF-THE-WORLD/blob/main/ggi/ledger.json",
+  "contact": "ovidemetrian@gmail.com",
+  "declared": "2026-12-19"
+}
