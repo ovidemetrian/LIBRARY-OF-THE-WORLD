@@ -207,3 +207,10 @@ textarea{height:34cqw;resize:none}
 /* overlays fill the same frame */
 .gear-box,.about-box{width:var(--sw) !important;height:100vh !important;height:100svh !important;aspect-ratio:auto !important}
 .gear-head{padding-top:5cqw}
+
+/* credibility: a calmer reading surface, a static badge, the check line */
+.stage{background:linear-gradient(170deg,rgba(14,10,26,.72),rgba(6,10,28,.8))}
+#badge{animation:none;box-shadow:0 0 10px rgba(244,179,34,.35)}
+.checked{font-size:2.8cqw !important;line-height:1.45;color:#cfe8d4 !important;margin:1cqw 0 2cqw}
+.checked b{color:#7dffa8}
+.checked .report{color:#ffd27a;text-decoration:underline;text-underline-offset:.4em;white-space:nowrap}
