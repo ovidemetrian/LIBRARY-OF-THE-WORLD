@@ -1,7 +1,7 @@
-const CACHE = 'library-v6';
+const CACHE = 'library-v7';
 const WIKI = 'library-wiki-v2';
 const ASSETS = ['./', 'index.html', 'app.css', 'app.js', 'qrcode.js', 'manifest.webmanifest', 'icon.svg',
-  'warm-cool-lava.css', 'ovi-style-badge.css', 'ovi-style-badge.js', 'about.js', 'shelves/index.json', 'shelves/romanians.json'];
+  'warm-cool-lava.css', 'ovi-style-badge.css', 'ovi-style-badge.js', 'about.js', 'shelves/index.json', 'shelves/romanians.json', 'ggi/ledger.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
