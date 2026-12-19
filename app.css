@@ -192,3 +192,18 @@ textarea{height:34cqw;resize:none}
 .aib.on{border-color:#ffd27a;background:linear-gradient(100deg,rgba(217,122,6,.35),rgba(244,179,34,.22));box-shadow:0 0 2cqw rgba(244,179,34,.35)}
 .aib.on i{border-color:#ffd27a;background:#f4b322}
 .aib.on i::after{content:"✓";color:#3a1d00;font-size:3.2cqw;font-weight:900}
+
+/* ===== TALL PHONE LAYOUT (9:16) ===== this app reads a lot, so it uses the whole phone screen.
+   Built for a 9:16 phone; taller phones get the extra height as more reading room. On a computer it shows as a 9:16 column. */
+:root{--sw:min(100vw, calc(100svh * 9 / 16));--edge:calc((100vw - var(--sw)) / 2)}
+.stage{width:var(--sw);height:100vh;height:100svh;aspect-ratio:auto}
+.view{padding:12px 4.5cqw 4cqw}
+/* header row: the title on the left, the badge and the two round keys on the right */
+.top{min-height:122px;align-items:flex-start;padding-top:14px;padding-right:0;flex-wrap:wrap;align-content:flex-start;max-width:calc(100% - 186px)}
+.count{margin-left:0;width:100%;margin-top:3cqw}
+#badge{right:calc(var(--edge) + 12px)}
+#listen{top:46px;right:calc(var(--edge) + 12px)}
+#gear{top:59px;right:calc(var(--edge) + 98px)}
+/* overlays fill the same frame */
+.gear-box,.about-box{width:var(--sw) !important;height:100vh !important;height:100svh !important;aspect-ratio:auto !important}
+.gear-head{padding-top:5cqw}
