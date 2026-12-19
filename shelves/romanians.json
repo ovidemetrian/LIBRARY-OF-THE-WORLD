@@ -157,7 +157,8 @@
    "field": "engineering",
    "wiki": "Hermann_Oberth",
    "born": "Born in Sibiu",
-   "line": "A founding father of rocketry and spaceflight theory; mentor to Wernher von Braun."
+   "line": "A founding father of rocketry and spaceflight theory; mentor to Wernher von Braun.",
+   "nameLang": "de-DE"
   },
   {
    "id": "saligny",
@@ -308,7 +309,8 @@
      "label": "MIT Mathematics",
      "url": "https://math.mit.edu/directory/profile.html?pid=164"
     }
-   ]
+   ],
+   "nameLang": "en-US"
   },
   {
    "id": "manolescu",
@@ -378,7 +380,8 @@
    "lived": "1850–1889",
    "field": "arts",
    "wiki": "Mihai_Eminescu",
-   "line": "The national poet; set the shape of the modern Romanian language."
+   "line": "The national poet; set the shape of the modern Romanian language.",
+   "books": true
   },
   {
    "id": "tzara",
@@ -386,7 +389,9 @@
    "lived": "1896–1963",
    "field": "arts",
    "wiki": "Tristan_Tzara",
-   "line": "Co-founder of Dada, the root of much 20th-century avant-garde art."
+   "line": "Co-founder of Dada, the root of much 20th-century avant-garde art.",
+   "nameLang": "fr-FR",
+   "books": true
   },
   {
    "id": "ionesco",
@@ -395,7 +400,9 @@
    "field": "arts",
    "wiki": "Eugène_Ionesco",
    "born": "Born in Slatina",
-   "line": "A founder of the Theatre of the Absurd: The Bald Soprano, Rhinoceros."
+   "line": "A founder of the Theatre of the Absurd: The Bald Soprano, Rhinoceros.",
+   "nameLang": "fr-FR",
+   "books": true
   },
   {
    "id": "eliade",
@@ -403,7 +410,8 @@
    "lived": "1907–1986",
    "field": "arts",
    "wiki": "Mircea_Eliade",
-   "line": "Shaped the modern study of the history of religions."
+   "line": "Shaped the modern study of the history of religions.",
+   "books": true
   },
   {
    "id": "cioran",
@@ -411,7 +419,8 @@
    "lived": "1911–1995",
    "field": "arts",
    "wiki": "Emil_Cioran",
-   "line": "Philosopher and aphorist, one of the great French prose stylists."
+   "line": "Philosopher and aphorist, one of the great French prose stylists.",
+   "books": true
   },
   {
    "id": "celan",
@@ -420,7 +429,9 @@
    "field": "arts",
    "wiki": "Paul_Celan",
    "born": "Born in Cernăuți, then Romania",
-   "line": "A major postwar poet; Todesfuge."
+   "line": "A major postwar poet; Todesfuge.",
+   "nameLang": "de-DE",
+   "books": true
   },
   {
    "id": "wiesel",
@@ -429,7 +440,9 @@
    "field": "arts",
    "wiki": "Elie_Wiesel",
    "born": "Born in Sighet",
-   "line": "Holocaust witness and author of Night; Nobel Peace Prize (1986)."
+   "line": "Holocaust witness and author of Night; Nobel Peace Prize (1986).",
+   "nameLang": "en-US",
+   "books": true
   },
   {
    "id": "muller",
@@ -438,7 +451,9 @@
    "field": "arts",
    "wiki": "Herta_Müller",
    "born": "Born in Nițchidorf, Banat",
-   "line": "Nobel Prize in Literature (2009)."
+   "line": "Nobel Prize in Literature (2009).",
+   "nameLang": "de-DE",
+   "books": true
   },
   {
    "id": "istrati",
@@ -446,7 +461,8 @@
    "lived": "1884–1935",
    "field": "arts",
    "wiki": "Panait_Istrati",
-   "line": "\"The Gorky of the Balkans\"; wrote in French, championed by Romain Rolland."
+   "line": "\"The Gorky of the Balkans\"; wrote in French, championed by Romain Rolland.",
+   "books": true
   },
   {
    "id": "brauner",
@@ -472,7 +488,8 @@
    "wiki": "Béla_Károlyi",
    "born": "Born in Cluj",
    "line": "Coached Comăneci, then built the US gymnastics programme.",
-   "note": "His legacy is controversial: athletes later described harsh training methods."
+   "note": "His legacy is controversial: athletes later described harsh training methods.",
+   "nameLang": "hu-HU"
   },
   {
    "id": "nastase",
@@ -513,7 +530,8 @@
    "field": "sport",
    "wiki": "Edward_G._Robinson",
    "born": "Born in Bucharest",
-   "line": "Hollywood screen legend of the gangster era."
+   "line": "Hollywood screen legend of the gangster era.",
+   "nameLang": "en-US"
   },
   {
    "id": "weissmuller",
@@ -522,7 +540,8 @@
    "field": "sport",
    "wiki": "Johnny_Weissmuller",
    "born": "Born in Banat, now Romania",
-   "line": "Five Olympic swimming golds, then Hollywood's Tarzan."
+   "line": "Five Olympic swimming golds, then Hollywood's Tarzan.",
+   "nameLang": "en-US"
   }
  ],
  "notes": [
@@ -531,5 +550,6 @@
    "text": "Austrian-born (1509–1576), so not on the cards. While serving in Sibiu he wrote a treatise describing multistage rockets, found in the Sibiu archives in 1961.",
    "url": "https://en.wikipedia.org/wiki/Conrad_Haas"
   }
- ]
+ ],
+ "nameLang": "ro-RO"
 }

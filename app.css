@@ -102,3 +102,16 @@ textarea{height:34cqw;resize:none}
 .foot{font-size:2.3cqw;color:#cfc4b3;text-align:center;margin-top:3cqw}
 .foot b{color:#fff}
 @media (prefers-reduced-motion:reduce){.view{animation:none}}
+
+/* the narrator */
+.listen-row{display:flex;align-items:center;gap:1.6cqw;margin:0 0 2.4cqw;flex-wrap:wrap}
+.listen{display:inline-flex;align-items:center;gap:1.6cqw;height:8.4cqw;padding:0 3.6cqw 0 2.8cqw;border:0;border-radius:99px;cursor:pointer;color:#fff;
+  font:800 3cqw/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;background:linear-gradient(180deg,var(--amber2),var(--amber1));
+  box-shadow:0 .9cqw 0 var(--amber-d),0 1.4cqw 2cqw rgba(0,0,0,.4);text-shadow:0 .2cqw .4cqw rgba(0,0,0,.45);transition:transform .08s}
+.listen:active{transform:translateY(.8cqw);box-shadow:0 .1cqw 0 var(--amber-d)}
+.listen svg{width:4.6cqw;height:4.6cqw}
+.listen.on{background:var(--cherry);box-shadow:0 .9cqw 0 var(--cherry-d),0 0 3.4cqw rgba(255,120,120,.6);animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{filter:brightness(1.25)}}
+.chip.mini{padding:1.4cqw 2.2cqw;font-size:2.4cqw}
+.chip.keep.on{background:var(--navy);border-color:#7fb0ff;box-shadow:0 0 2cqw rgba(108,198,255,.55)}
+.reading{background:rgba(255,210,63,.16);box-shadow:0 0 0 .5cqw rgba(255,210,63,.16);border-radius:1.2cqw;transition:background .3s}
