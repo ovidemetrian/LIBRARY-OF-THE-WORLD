@@ -105,8 +105,9 @@
   if (LB) LB.addEventListener("click", () => { if (!N.page) return; if (N.speaking) stopReading(); else narrate(N.page.getParts(), N.page.done); });
   function paintListen() {
     if (!LB) return;
-    LB.classList.toggle("on", N.speaking); LB.innerHTML = N.speaking ? STOPI : SPEAKER;
-    LB.setAttribute("aria-label", N.speaking ? "Stop reading" : "Listen: read this page aloud");
+    LB.classList.toggle("on", N.speaking);
+    LB.innerHTML = N.speaking ? '<span class="ico">' + STOPI + "</span><b>STOP</b>" : '<span class="ico" aria-hidden="true">🔊</span><b>READ</b>';
+    LB.setAttribute("aria-label", N.speaking ? "Stop reading" : "Read this page aloud");
   }
   // every page says what it reads: setRead(() => parts, whenDone)
   function setRead(getParts, done) {
