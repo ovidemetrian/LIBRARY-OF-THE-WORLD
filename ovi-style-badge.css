@@ -1,0 +1,14 @@
+/* OVI STYLE BADGE: glass pill, top-right, glowing amber/blue then red/amber */
+#badge{position:fixed;top:12px;right:12px;z-index:30;padding:7px 14px;border-radius:999px;
+  font:800 11px/1 Helvetica,Arial,sans-serif;letter-spacing:.22em;color:#fff;
+  cursor:pointer;touch-action:none;user-select:none;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:0 0 14px rgba(244,179,34,.55),0 0 28px rgba(58,123,255,.35);
+  animation:badgeGlow 3.5s ease-in-out infinite;
+  transition:transform .7s cubic-bezier(.3,1.7,.45,1)}   /* the spring-back */
+@keyframes badgeGlow{50%{box-shadow:0 0 20px rgba(255,80,90,.6),0 0 36px rgba(244,179,34,.4)}}
+#badge .bw{display:inline-block;overflow:hidden;vertical-align:top;white-space:nowrap}
+#badge .bt{display:inline-block;will-change:transform}
+#badge .palm{letter-spacing:0;font-size:1.25em;line-height:0;vertical-align:-.08em}
+@media (prefers-reduced-motion:reduce){#badge{animation:none}}

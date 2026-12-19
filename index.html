@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Library of the World</title>
+<meta name="description" content="Shelves of people and ideas worth knowing, every card linked to its sources. Made to send between students. Claude is the librarian.">
+<meta name="theme-color" content="#05060d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="warm-cool-lava.css">
+<link rel="stylesheet" href="ovi-style-badge.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="ovi-warmcool" aria-hidden="true"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div><div class="rays"></div>
+  <span class="spark" style="left:12%;top:18%"></span><span class="spark" style="left:28%;top:78%;animation-delay:1.3s"></span>
+  <span class="spark" style="left:66%;top:63%;animation-delay:.7s"></span><span class="spark" style="left:84%;top:24%;animation-delay:2.9s"></span></div>
+
+<main id="stage" class="stage" aria-live="polite"></main>
+
+<div id="badge" aria-hidden="true"><span class="bw"><span class="bt"><span class="b1">MADE BY&nbsp;</span><span class="b2">OVI</span><span class="b3">&nbsp;STYLE <span class="palm">🫴</span></span></span></span></div>
+
+<script type="application/json" id="about">
+{
+  "title": "The Library of the World",
+  "tagline": "A library for every student, in every country: shelves of people and ideas worth knowing, made to pass between students. Every card points to its sources: the library sends you to the real books, it never copies them.",
+  "sections": [
+    { "h": "How to use it", "list": [
+      "Open a shelf, then move card to card with BACK and NEXT, a swipe, or the arrow keys.",
+      "READ THE SOURCE opens Wikipedia and the other pages each card is built on.",
+      "ASK THE LIBRARIAN opens Claude with a question about that card already typed. Check what it tells you against the sources.",
+      "SHARE sends one card, a whole shelf or your quiz score as a link or a QR code.",
+      "MAKE A SHELF builds your own topic for your class. The whole shelf travels inside one link; nothing is uploaded."
+    ]},
+    { "h": "What the librarian promises", "list": [
+      "Links to the books, never copies: summaries come live from Wikipedia with their licence shown.",
+      "Disputed claims are marked with a librarian's note instead of being told as settled.",
+      "No accounts, no tracking, no ads. Your shelves stay on your device.",
+      "The reading room points to free, legal libraries (Project Gutenberg, Wikisource, Open Library, Internet Archive, Europeana, Library of Congress) where the books themselves live."
+    ]},
+    { "h": "How it was made", "p": [
+      "A Progressive Web App: install it from the browser menu and it opens like an app, with the library kept for reading offline.",
+      "The first shelf, Romanians who changed the world, grew out of a question about Gogu Constantinescu, the founder of sonics, whom an AI list of Romanian inventors had left out."
+    ]},
+    { "h": "Next", "list": [
+      "Shelves from every country and subject, from teachers and students.",
+      "Romanian-language cards beside the English ones."
+    ]}
+  ],
+  "links": [
+    { "label": "Source code", "url": "https://github.com/ovidemetrian/LIBRARY-OF-THE-WORLD" },
+    { "label": "Ovi Demetrian · The Future Past", "url": "https://ovidemetrian.github.io/my-future-past/" }
+  ],
+  "credit": "Design by <b>Ovi Demetrian</b> · Media Content Delivery LLC, Phoenix · built with Claude"
+}
+</script>
+<script src="qrcode.js" defer></script>
+<script src="app.js" defer></script>
+<script src="ovi-style-badge.js" defer></script>
+<script src="about.js" defer></script>
+</body>
+</html>

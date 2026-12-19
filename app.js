@@ -1,0 +1,255 @@
+/* THE LIBRARY OF THE WORLD
+   Shelves of people and ideas, each card linking to its sources: the library points to the books, it never copies them.
+   Design by Ovi Demetrian · built with Claude. */
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage");
+  const shelves = {};          // id -> shelf
+  const wikiCache = {};        // title -> summary
+  let lastHash = "", quiz = null;
+
+  const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
+  const base = () => location.href.split("#")[0];
+  const go = h => { location.hash = h; };
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+  const LAMP = '<svg class="lamp" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="fl" cx=".5" cy=".6" r=".5"><stop offset="0" stop-color="#fff6c2"/><stop offset=".5" stop-color="#ffb02e"/><stop offset="1" stop-color="#f06a0a" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="24" r="16" fill="url(#fl)"/><path d="M32 12c4 6 5 10 0 16-5-6-4-10 0-16z" fill="#ffd36a"/><path d="M22 34h20l-3 6H25z" fill="#d97a06"/><path d="M14 42h36c0 8-8 12-18 12s-18-4-18-12z" fill="#0d2a78" stroke="#f4b322" stroke-width="2"/><rect x="24" y="54" width="16" height="4" rx="2" fill="#74091c"/></svg>';
+  const ROOM = [["Wikipedia", "https://www.wikipedia.org/"], ["Project Gutenberg", "https://www.gutenberg.org/"], ["Wikisource", "https://wikisource.org/"],
+    ["Open Library", "https://openlibrary.org/"], ["Internet Archive", "https://archive.org/"], ["Europeana", "https://www.europeana.eu/"], ["Library of Congress", "https://www.loc.gov/collections/"]];
+  const BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>';
+  const SPARK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>';
+
+  /* ---------- shelves ---------- */
+  async function loadShelves() {
+    const idx = await (await fetch("shelves/index.json")).json();
+    for (const s of idx.shelves) {
+      const d = await (await fetch(s.file)).json();
+      d.items.forEach((it, i) => { it.n = i; });
+      shelves[d.id] = d;
+    }
+  }
+  // a shelf made by a student or teacher, carried inside the link itself
+  function encodeShelf(t, items) {
+    const json = JSON.stringify({ t, i: items.map(x => [x.name, x.line, x.url || ""]) });
+    return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function decodeShelf(code) {
+    try {
+      const json = decodeURIComponent(escape(atob(code.replace(/-/g, "+").replace(/_/g, "/"))));
+      const d = JSON.parse(json);
+      const items = (d.i || []).slice(0, 80).map((r, n) => {
+        const url = safeUrl(r[2]);
+        const m = url.match(/^https:\/\/en\.(?:m\.)?wikipedia\.org\/wiki\/([^#?]+)/);
+        return { id: String(n), n, name: String(r[0] || "").slice(0, 80), line: String(r[1] || "").slice(0, 300), field: "custom",
+          wiki: m ? decodeURIComponent(m[1]) : "", links: url && !m ? [{ label: new URL(url).hostname.replace(/^www\./, ""), url }] : [] };
+      }).filter(x => x.name);
+      return { id: "s/" + code, custom: true, title: String(d.t || "A shared shelf").slice(0, 90), shelf: "Shared shelf",
+        intro: "A shelf made and shared by a reader. Check each link before you trust it.", fields: { custom: { label: "Shelf", color: "blue" } }, items };
+    } catch { return null; }
+  }
+  const getShelf = id => id.startsWith("s/") ? decodeShelf(id.slice(2)) : shelves[id];
+  const shelfHash = s => s.custom ? "#/" + s.id : "#/shelf/" + s.id;
+
+  /* ---------- drawing ---------- */
+  function view(html, dir) {
+    stage.querySelectorAll(".sheet,.toast").forEach(e => e.remove());
+    stage.innerHTML = '<section class="view' + (dir < 0 ? " from-left" : "") + '">' + html + "</section>";
+    const b = stage.querySelector(".body"); if (b) b.scrollTop = 0;
+  }
+  const top = right => '<div class="top"><a class="brand" href="#/">' + "Library of the World" + "</a>" + (right ? '<span class="count">' + right + "</span>" : "") + "</div>";
+  const keys = (l, m, r) => '<div class="keys">' + [l, m, r].map((k, i) => k ? '<button class="key ' + ["cherry", "amber", "navy"][i] + (k.glow ? " glow" : "") + '" data-k="' + i + '"' + (k.off ? " disabled" : "") + ">" + esc(k.t) + "</button>" : "<span></span>").join("") + "</div>";
+  function bindKeys(l, m, r) { stage.querySelectorAll(".key").forEach(b => b.addEventListener("click", () => { const k = [l, m, r][+b.dataset.k]; if (k && k.go && !k.off) k.go(); })); }
+
+  function home() {
+    const list = Object.values(shelves).map(s => '<button class="shelf" data-go="#/shelf/' + esc(s.id) + '"><span class="spine">' + esc(s.shelf.replace("Shelf ", "")) + "</span><span><b>" + esc(s.title) + "</b><small>" + s.items.length + " cards · every one linked to its sources</small></span></button>").join("");
+    const mine = (store.get("library.mine") || []).slice(0, 5).map(m => '<button class="shelf" data-go="' + esc(m.hash) + '"><span class="spine">✎</span><span><b>' + esc(m.title) + "</b><small>Your shelf · " + m.count + " cards</small></span></button>").join("");
+    view(top() + '<div class="body"><h1>' + LAMP + "The Library of the World</h1>" +
+      '<p class="lead">For every student, in every country. Shelves of people and ideas worth knowing, each card pointing to its sources so you read the real thing. Claude is the librarian: ask it about any card, then check what it says.</p>' +
+      "<h3>Shelves</h3>" + list + (mine ? "<h3>Your shelves</h3>" + mine : "") +
+      '<button class="shelf" data-go="#/make"><span class="spine">+</span><span><b>Your country, your topic</b><small>Make the next shelf and send it to your class</small></span></button>' +
+      "<h3>The world's reading room</h3><p class=\"hint\">Free, legal libraries where the books themselves live. Public-domain books open in full; newer ones you can borrow or find.</p><div class=\"chips\">" + ROOM.map(r => '<a class="chip" href="' + r[1] + '" target="_blank" rel="noopener">' + BOOK + esc(r[0]) + "</a>").join("") + "</div>" +
+      '<div class="row2"><button class="tile" data-go="#/make"><b>Make a shelf</b><small>Your own topic, names and links, sent as one link to your class.</small></button>' +
+      '<button class="tile" data-go="#/quiz/romanians"><b>Quiz</b><small>Ten questions: who did what? Send your score to a friend.</small></button></div>' +
+      '<p class="foot">Design by <b>Ovi Demetrian</b> · built with Claude</p></div>' +
+      keys({ t: "Info" }, { t: "Open shelf", glow: true }, { t: "Quiz" }));
+    bindGo();
+    bindKeys({ go: openInfo }, { go: () => go("#/shelf/romanians") }, { go: () => go("#/quiz/romanians") });
+  }
+  function openInfo() { const b = document.getElementById("badge"); b.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); }
+  function bindGo() { stage.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go))); }
+
+  function catalog(s, dir) {
+    const groups = {};
+    s.items.forEach(it => (groups[it.field] = groups[it.field] || []).push(it));
+    const html = Object.keys(groups).map(f => "<h3>" + esc((s.fields[f] || {}).label || f) + '</h3><ul class="cat">' +
+      groups[f].map(it => '<li><button data-go="' + esc(shelfHash(s) + "/" + it.id) + '"><span>' + esc(it.name) + "</span><em>" + esc(it.lived || "") + "</em></button></li>").join("") + "</ul>").join("");
+    view(top(s.items.length + " cards") + '<div class="body"><span class="tag yellow">' + esc(s.shelf) + "</span><h2>" + esc(s.title) + '</h2><p class="lead">' + esc(s.intro) + "</p>" + html +
+      (s.notes ? "<h3>Librarian's notes</h3>" + s.notes.map(n => '<p class="hint"><b>' + esc(n.name) + ".</b> " + esc(n.text) + ' <a href="' + esc(safeUrl(n.url)) + '" target="_blank" rel="noopener">Source</a></p>').join("") : "") + "</div>" +
+      keys({ t: "Home" }, { t: "Share shelf" }, { t: "Start", glow: true }), dir);
+    bindGo();
+    const first = s.items[0];
+    bindKeys({ go: () => go("#/") }, { go: () => share(s.title, s.intro, base() + shelfHash(s)) }, { go: () => first && go(shelfHash(s) + "/" + first.id) });
+  }
+
+  function card(s, it, dir) {
+    const f = s.fields[it.field] || { label: "", color: "blue" };
+    const i = it.n, prev = s.items[i - 1], next = s.items[i + 1];
+    const wikiUrl = it.wiki ? "https://en.wikipedia.org/wiki/" + encodeURIComponent(it.wiki.replace(/ /g, "_")) : "";
+    const links = (wikiUrl ? [{ label: "Wikipedia", url: wikiUrl }] : []).concat(it.links || [],
+      it.field === "arts" || it.books ? [{ label: "Their books · Open Library", url: "https://openlibrary.org/search?author=" + encodeURIComponent(it.name) }] : []).filter(l => safeUrl(l.url));
+    const ask = "You are a school librarian. In plain words for a student, tell me who " + it.name + (it.lived ? " (" + it.lived + ")" : "") +
+      " was and why they matter. Give sources I can check, and say clearly what historians dispute or what you are not sure of.";
+    view(top((i + 1) + " / " + s.items.length) + '<div class="body"><span class="tag ' + esc(f.color) + '">' + esc(f.label) + "</span>" +
+      '<div class="card-name">' + esc(it.name) + '</div><div class="meta">' + esc([it.lived, it.born].filter(Boolean).join(" · ")) + "</div>" +
+      "<p>" + esc(it.line) + "</p>" +
+      (it.note ? '<div class="note"><b>Librarian\'s note</b><p>' + esc(it.note) + "</p></div>" : "") +
+      (it.wiki ? '<div class="panel wiki"><p class="from">Loading the Wikipedia summary…</p></div>' : "") +
+      "<h3>Read the source</h3><div class=\"chips\">" + links.map(l => '<a class="chip" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + BOOK + esc(l.label) + "</a>").join("") +
+      '<a class="chip librarian" href="https://claude.ai/new?q=' + encodeURIComponent(ask) + '" target="_blank" rel="noopener">' + SPARK + "Ask the librarian</a>" +
+      '<button class="chip copyq">Copy question</button></div></div>' +
+      keys({ t: prev ? "Back" : "Shelf" }, { t: "Share" }, { t: next ? "Next" : "Done", glow: !next }), dir);
+    bindKeys({ go: () => go(prev ? shelfHash(s) + "/" + prev.id : shelfHash(s)) },
+      { go: () => share(it.name, it.name + ": " + it.line, base() + shelfHash(s) + "/" + it.id) },
+      { go: () => go(next ? shelfHash(s) + "/" + next.id : shelfHash(s)) });
+    stage.querySelector(".copyq").addEventListener("click", () => copy(ask, "Question copied: paste it into any AI"));
+    if (it.wiki) wiki(it.wiki);
+  }
+
+  async function wiki(title) {
+    const box = stage.querySelector(".wiki"); if (!box) return;
+    const put = (html) => { const b = stage.querySelector(".wiki"); if (b) b.innerHTML = html; };
+    try {
+      const d = wikiCache[title] || await (await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title.replace(/ /g, "_")))).json();
+      if (!d || d.type === "disambiguation" || !d.extract) throw 0;
+      wikiCache[title] = d;
+      put("<p>" + esc(d.extract) + '</p><p class="from">From Wikipedia · text under CC BY-SA 4.0 · <a href="' + esc(safeUrl((d.content_urls && d.content_urls.mobile && d.content_urls.mobile.page) || "https://en.wikipedia.org/wiki/" + title)) + '" target="_blank" rel="noopener">read the full article</a></p>');
+    } catch { put('<p class="from">The Wikipedia summary needs a connection. The source link below still works when you are back online.</p>'); }
+  }
+
+  /* ---------- quiz ---------- */
+  function mask(line, name) {
+    let out = line;
+    name.split(/\s+/).filter(w => w.length > 3).forEach(w => { out = out.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "▢▢▢"); });
+    return out;
+  }
+  function startQuiz(s) {
+    const pool = shuffle(s.items).slice(0, Math.min(10, s.items.length));
+    quiz = { s, pool, i: 0, right: 0, answered: false };
+  }
+  function quizView(s, dir) {
+    if (!quiz || quiz.s !== s) startQuiz(s);
+    const q = quiz;
+    if (q.i >= q.pool.length) {
+      const msg = "I scored " + q.right + "/" + q.pool.length + " on \"" + s.title + "\" in the Library of the World. Your turn:";
+      view(top("Quiz") + '<div class="body"><span class="tag yellow">Your score</span><div class="score">' + q.right + " / " + q.pool.length + "</div>" +
+        '<p class="lead">' + (q.right >= 8 ? "Librarian level." : q.right >= 5 ? "Good shelf reader." : "Every card is a door: go read a few and try again.") + "</p></div>" +
+        keys({ t: "Shelf" }, { t: "Send score", glow: true }, { t: "Again" }), dir);
+      bindKeys({ go: () => go(shelfHash(s)) }, { go: () => share("Library quiz", msg, base() + "#/quiz/" + s.id) }, { go: () => { startQuiz(s); quizView(s); } });
+      return;
+    }
+    const it = q.pool[q.i];
+    const others = shuffle(s.items.filter(x => x !== it)).slice(0, 3);
+    const opts = shuffle([it].concat(others));
+    view(top("Question " + (q.i + 1) + " / " + q.pool.length) + '<div class="body"><span class="tag blue">Who is it?</span><p class="q-line">' + esc(mask(it.line, it.name)) + '</p><div class="opts">' +
+      opts.map(o => '<button class="opt" data-id="' + esc(o.id) + '">' + esc(o.name) + "</button>").join("") + "</div></div>" +
+      keys({ t: "Shelf" }, { t: "Open card", off: true }, { t: "Next", off: true }), dir);
+    const done = () => { q.answered = false; q.i++; quizView(s); };
+    bindKeys({ go: () => go(shelfHash(s)) }, null, null);
+    stage.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+      if (q.answered) return; q.answered = true;
+      const ok = b.dataset.id === it.id; if (ok) q.right++;
+      stage.querySelectorAll(".opt").forEach(o => { if (o.dataset.id === it.id) o.classList.add("right"); else if (o === b) o.classList.add("wrong"); });
+      stage.querySelectorAll(".key").forEach((k, n) => { if (n) { k.disabled = false; } if (n === 2) k.classList.add("glow"); });
+      const ks = [null, { go: () => go(shelfHash(s) + "/" + it.id) }, { go: done }];
+      stage.querySelectorAll(".key").forEach((k, n) => { if (n) k.onclick = () => ks[n].go(); });
+    }));
+  }
+
+  /* ---------- make a shelf ---------- */
+  function make(dir) {
+    const draft = store.get("library.draft") || { t: "", body: "" };
+    view(top("Make a shelf") + '<div class="body"><span class="tag yellow">Your shelf</span><h2>Make a shelf for your class</h2>' +
+      '<p class="hint">One card per line: <b>name | one line about them | a source link</b>. A Wikipedia link adds its summary to the card. The whole shelf travels inside one link: nothing is uploaded anywhere.</p>' +
+      '<label for="mt">Shelf title</label><input id="mt" maxlength="90" placeholder="Women who changed physics" value="' + esc(draft.t) + '">' +
+      '<label for="mb">Cards</label><textarea id="mb" placeholder="Marie Curie | Two Nobel Prizes, in physics and chemistry | https://en.wikipedia.org/wiki/Marie_Curie">' + esc(draft.body) + "</textarea></div>" +
+      keys({ t: "Home" }, { t: "Make link", glow: true }, { t: "Open it" }), dir);
+    const t = stage.querySelector("#mt"), b = stage.querySelector("#mb");
+    const save = () => store.set("library.draft", { t: t.value, body: b.value });
+    t.addEventListener("input", save); b.addEventListener("input", save);
+    const build = () => {
+      const items = b.value.split("\n").map(l => l.split("|").map(x => x.trim())).filter(p => p[0]).map(p => ({ name: p[0], line: p[1] || "", url: safeUrl(p[2] || "") }));
+      if (!items.length) { toast("Add at least one card: name | line | link"); return null; }
+      const hash = "#/s/" + encodeShelf(t.value.trim() || "My shelf", items);
+      const mine = (store.get("library.mine") || []).filter(m => m.hash !== hash);
+      mine.unshift({ hash, title: t.value.trim() || "My shelf", count: items.length }); store.set("library.mine", mine.slice(0, 12));
+      return hash;
+    };
+    bindKeys({ go: () => go("#/") }, { go: () => { const h = build(); if (h) share(t.value.trim() || "My shelf", "A shelf for our class:", base() + h); } }, { go: () => { const h = build(); if (h) go(h); } });
+  }
+
+  /* ---------- sharing ---------- */
+  function qrSvg(url) {
+    try { const q = qrcode(0, "M"); q.addData(url); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
+    catch { return ""; }
+  }
+  function share(title, text, url) {
+    const qr = qrSvg(url);
+    const el = document.createElement("div");
+    el.className = "sheet";
+    el.innerHTML = '<div class="panel"><span class="tag yellow">Share</span><h2>' + esc(title) + "</h2>" + (qr ? '<div class="qr">' + qr + "</div>" : '<p class="hint">This shelf is too long for a QR code. Send the link instead.</p>') +
+      '<p class="link">' + esc(url) + "</p>" + keys({ t: "Close" }, { t: "Send", glow: true }, { t: "Copy" }) + "</div>";
+    stage.append(el);
+    const ks = el.querySelectorAll(".key");
+    ks[0].onclick = () => el.remove();
+    ks[1].onclick = () => { if (navigator.share) navigator.share({ title, text, url }).catch(() => {}); else copy(url, "Link copied"); };
+    ks[2].onclick = () => copy(text + " " + url, "Link copied");
+    el.addEventListener("click", e => { if (e.target === el) el.remove(); });
+  }
+  function copy(t, msg) {
+    const ok = () => toast(msg);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, () => prompt("Copy this:", t)); else prompt("Copy this:", t);
+  }
+  function toast(m) { stage.querySelectorAll(".toast").forEach(e => e.remove()); const d = document.createElement("div"); d.className = "toast"; d.textContent = m; stage.append(d); setTimeout(() => d.remove(), 2200); }
+
+  /* ---------- routing ---------- */
+  function route() {
+    const h = location.hash || "#/";
+    const dir = h.length < lastHash.length && lastHash.startsWith(h) ? -1 : 1;
+    lastHash = h;
+    const p = h.replace(/^#\/?/, "").split("/");
+    if (p[0] === "shelf" && shelves[p[1]]) {
+      const s = shelves[p[1]];
+      const it = p[2] && s.items.find(x => x.id === p[2]);
+      return it ? card(s, it, dir) : catalog(s, dir);
+    }
+    if (p[0] === "s" && p[1]) {
+      const s = decodeShelf(p[1]);
+      if (!s) return home();
+      const it = p[2] && s.items.find(x => x.id === p[2]);
+      return it ? card(s, it, dir) : catalog(s, dir);
+    }
+    if (p[0] === "quiz" && shelves[p[1]]) return quizView(shelves[p[1]], dir);
+    if (p[0] === "make") return make(dir);
+    home();
+  }
+
+  // swipe and arrow keys move page to page
+  let sx = 0, sy = 0;
+  stage.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    if (stage.querySelector(".sheet") || /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName)) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 45) { const k = stage.querySelectorAll(".view > .keys .key")[dx < 0 ? 2 : 0]; if (k && !k.disabled) k.click(); }
+  }, { passive: true });
+  document.addEventListener("keydown", e => {
+    if (/INPUT|TEXTAREA/.test(e.target.tagName) || stage.querySelector(".sheet") || document.body.classList.contains("about-open")) return;
+    const k = stage.querySelectorAll(".view > .keys .key")[e.key === "ArrowRight" ? 2 : e.key === "ArrowLeft" ? 0 : -1];
+    if (k && !k.disabled) k.click();
+  });
+
+  window.addEventListener("hashchange", route);
+  loadShelves().then(route).catch(() => { stage.innerHTML = '<section class="view"><div class="body"><h2>The library could not open.</h2><p>Check your connection and reload.</p></div></section>'; });
+  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+})();

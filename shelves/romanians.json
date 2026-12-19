@@ -1,0 +1,535 @@
+{
+ "id": "romanians",
+ "title": "Romanians who changed the world",
+ "shelf": "Shelf 01",
+ "intro": "Nearly 60 people born in what is now Romania, or who did their defining work there, whose work reached far beyond it. Firsts and founders over fame. Each card links to its sources.",
+ "lang": "en",
+ "fields": {
+  "science": {
+   "label": "Science & medicine",
+   "color": "red"
+  },
+  "engineering": {
+   "label": "Engineering & space",
+   "color": "yellow"
+  },
+  "math": {
+   "label": "Maths, physics & computing",
+   "color": "blue"
+  },
+  "arts": {
+   "label": "Arts, letters & music",
+   "color": "red"
+  },
+  "sport": {
+   "label": "Sport & screen",
+   "color": "yellow"
+  }
+ },
+ "items": [
+  {
+   "id": "palade",
+   "name": "George Emil Palade",
+   "lived": "1912–2008",
+   "field": "science",
+   "wiki": "George_Emil_Palade",
+   "line": "Nobel Prize in Medicine (1974). Mapped the inside of the cell and discovered ribosomes, its protein factories."
+  },
+  {
+   "id": "paulescu",
+   "name": "Nicolae Paulescu",
+   "lived": "1869–1931",
+   "field": "science",
+   "wiki": "Nicolae_Paulescu",
+   "line": "Isolated a pancreatic extract, pancreine, that lowered blood sugar, before the insulin Nobel team.",
+   "note": "His priority is widely acknowledged; the 1923 Nobel went to Banting and Macleod."
+  },
+  {
+   "id": "victor-babes",
+   "name": "Victor Babeș",
+   "lived": "1854–1926",
+   "field": "science",
+   "wiki": "Victor_Babeș",
+   "line": "A co-founder of modern microbiology; wrote one of the first bacteriology textbooks. The Babesia parasite carries his name."
+  },
+  {
+   "id": "aurel-babes",
+   "name": "Aurel Babeș",
+   "lived": "1886–1962",
+   "field": "science",
+   "wiki": "Aurel_Babeș",
+   "line": "Described the cervical smear method for early cancer detection, in parallel with Papanicolaou."
+  },
+  {
+   "id": "levaditi",
+   "name": "Constantin Levaditi",
+   "lived": "1874–1953",
+   "field": "science",
+   "wiki": "Constantin_Levaditi",
+   "line": "Co-discoverer of the poliovirus; introduced bismuth to treat syphilis."
+  },
+  {
+   "id": "cantacuzino",
+   "name": "Ion Cantacuzino",
+   "lived": "1863–1934",
+   "field": "science",
+   "wiki": "Ioan_Cantacuzino_(physician)",
+   "line": "Built Romania's vaccine and public-health system; the Cantacuzino Institute bears his name."
+  },
+  {
+   "id": "marinescu",
+   "name": "Gheorghe Marinescu",
+   "lived": "1863–1938",
+   "field": "science",
+   "wiki": "Gheorghe_Marinescu",
+   "line": "Founder of Romanian neurology. Made the world's first scientific films (1898–1901), filming patients walking before and after treatment."
+  },
+  {
+   "id": "aslan",
+   "name": "Ana Aslan",
+   "lived": "1897–1988",
+   "field": "science",
+   "wiki": "Ana_Aslan",
+   "line": "A pioneer of gerontology, the medicine of ageing; created Gerovital."
+  },
+  {
+   "id": "racovita",
+   "name": "Emil Racoviță",
+   "lived": "1868–1947",
+   "field": "science",
+   "wiki": "Emil_Racoviță",
+   "line": "Founded biospeleology, the science of cave life; biologist on the Belgica Antarctic expedition."
+  },
+  {
+   "id": "edeleanu",
+   "name": "Lazăr Edeleanu",
+   "lived": "1861–1941",
+   "field": "science",
+   "wiki": "Lazăr_Edeleanu",
+   "line": "First to synthesize amphetamine (1887); invented a refining process still used for cleaner fuels."
+  },
+  {
+   "id": "maracineanu",
+   "name": "Ștefania Mărăcineanu",
+   "lived": "1882–1944",
+   "field": "science",
+   "wiki": "Ștefania_Mărăcineanu",
+   "line": "Early researcher of radioactivity and of radioactivity induced artificially.",
+   "note": "Her claim to priority over the Joliot-Curies is real but contested."
+  },
+  {
+   "id": "constantinescu",
+   "name": "Gogu Constantinescu",
+   "lived": "1881–1965",
+   "field": "engineering",
+   "wiki": "George_Constantinescu",
+   "line": "Founded sonics: power carried by pressure waves in liquid. Built the CC gear that let planes fire through the propeller; over 100 patents."
+  },
+  {
+   "id": "coanda",
+   "name": "Henri Coandă",
+   "lived": "1886–1972",
+   "field": "engineering",
+   "wiki": "Henri_Coandă",
+   "line": "Described the Coandă effect, a fluid hugging a curved surface, used across aerodynamics.",
+   "note": "The effect is solid; whether his 1910 jet aircraft ever flew is disputed by historians."
+  },
+  {
+   "id": "vuia",
+   "name": "Traian Vuia",
+   "lived": "1872–1950",
+   "field": "engineering",
+   "wiki": "Traian_Vuia",
+   "line": "Made one of the first takeoffs of a self-propelled heavier-than-air machine on its own wheels (Paris, 1906)."
+  },
+  {
+   "id": "vlaicu",
+   "name": "Aurel Vlaicu",
+   "lived": "1882–1913",
+   "field": "engineering",
+   "wiki": "Aurel_Vlaicu",
+   "line": "Designed and flew Romania's first metal-built monoplanes."
+  },
+  {
+   "id": "oberth",
+   "name": "Hermann Oberth",
+   "lived": "1894–1989",
+   "field": "engineering",
+   "wiki": "Hermann_Oberth",
+   "born": "Born in Sibiu",
+   "line": "A founding father of rocketry and spaceflight theory; mentor to Wernher von Braun."
+  },
+  {
+   "id": "saligny",
+   "name": "Anghel Saligny",
+   "lived": "1854–1925",
+   "field": "engineering",
+   "wiki": "Anghel_Saligny",
+   "line": "Built the King Carol I bridge over the Danube at Cernavodă (1895), then the longest in Europe."
+  },
+  {
+   "id": "carafoli",
+   "name": "Elie Carafoli",
+   "lived": "1901–1983",
+   "field": "engineering",
+   "wiki": "Elie_Carafoli",
+   "line": "Aerodynamics pioneer; wing theory and early Romanian aircraft design."
+  },
+  {
+   "id": "persu",
+   "name": "Aurel Persu",
+   "lived": "1890–1977",
+   "field": "engineering",
+   "wiki": "Aurel_Persu",
+   "line": "Patented a teardrop car with the wheels inside the body, with very low drag (1920s)."
+  },
+  {
+   "id": "dragomir",
+   "name": "Anastase Dragomir",
+   "lived": "1896–1966",
+   "field": "engineering",
+   "wiki": "Anastase_Dragomir",
+   "line": "Patented an ejectable cockpit with a parachute, an ancestor of the ejection seat (tested 1929)."
+  },
+  {
+   "id": "teclu",
+   "name": "Nicolae Teclu",
+   "lived": "1839–1916",
+   "field": "engineering",
+   "wiki": "Nicolae_Teclu",
+   "line": "Invented the Teclu laboratory burner, an improved Bunsen burner."
+  },
+  {
+   "id": "poenaru",
+   "name": "Petrache Poenaru",
+   "lived": "1799–1875",
+   "field": "engineering",
+   "wiki": "Petrache_Poenaru",
+   "line": "Patented a self-feeding fountain pen in Paris (1827)."
+  },
+  {
+   "id": "prunariu",
+   "name": "Dumitru Prunariu",
+   "lived": "b. 1952",
+   "field": "engineering",
+   "wiki": "Dumitru_Prunariu",
+   "line": "First Romanian in space, aboard Soyuz 40 (1981)."
+  },
+  {
+   "id": "capra",
+   "name": "Justin Capră",
+   "lived": "1933–2015",
+   "field": "engineering",
+   "wiki": "Justin_Capră",
+   "line": "Built a \"flying rucksack\" jet pack and many ultra-light vehicles.",
+   "note": "US groups filed jet-pack patents in 1958–1960; the best evidence places his tested device after Bell's 1961 flights."
+  },
+  {
+   "id": "procopiu",
+   "name": "Ștefan Procopiu",
+   "lived": "1890–1972",
+   "field": "math",
+   "wiki": "Ștefan_Procopiu",
+   "line": "Calculated the electron's magnetic moment in 1911, two years before Bohr.",
+   "note": "\"Bohr–Procopiu magneton\" is mainly a Romanian usage."
+  },
+  {
+   "id": "proca",
+   "name": "Alexandru Proca",
+   "lived": "1897–1955",
+   "field": "math",
+   "wiki": "Alexandru_Proca",
+   "line": "The Proca equations for massive spin-1 particles, used in the Standard Model for the W and Z bosons."
+  },
+  {
+   "id": "moisil",
+   "name": "Grigore Moisil",
+   "lived": "1906–1973",
+   "field": "math",
+   "wiki": "Grigore_Moisil",
+   "line": "Father of Romanian computer science; logic of switching circuits. IEEE Computer Pioneer Award (1996).",
+   "links": [
+    {
+     "label": "IEEE Computer Society",
+     "url": "https://www.computer.org/profiles/grigore-moisil"
+    }
+   ]
+  },
+  {
+   "id": "odobleja",
+   "name": "Ștefan Odobleja",
+   "lived": "1902–1978",
+   "field": "math",
+   "wiki": "Ștefan_Odobleja",
+   "line": "Described a feedback-based \"consonantist\" psychology (1938), a forerunner of cybernetics."
+  },
+  {
+   "id": "hulubei",
+   "name": "Horia Hulubei",
+   "lived": "1896–1972",
+   "field": "math",
+   "wiki": "Horia_Hulubei",
+   "line": "X-ray and nuclear physicist; founded Romania's national physics institute at Măgurele."
+  },
+  {
+   "id": "haret",
+   "name": "Spiru Haret",
+   "lived": "1851–1912",
+   "field": "math",
+   "wiki": "Spiru_Haret",
+   "line": "Showed planetary orbits are not perfectly stable over time; later rebuilt Romania's school system."
+  },
+  {
+   "id": "titeica",
+   "name": "Gheorghe Țițeica",
+   "lived": "1873–1939",
+   "field": "math",
+   "wiki": "Gheorghe_Țițeica",
+   "line": "Founded the geometry of Țițeica surfaces, a branch of affine differential geometry."
+  },
+  {
+   "id": "pompeiu",
+   "name": "Dimitrie Pompeiu",
+   "lived": "1873–1954",
+   "field": "math",
+   "wiki": "Dimitrie_Pompeiu",
+   "line": "The Pompeiu problem and Pompeiu derivative, still studied in analysis."
+  },
+  {
+   "id": "lusztig",
+   "name": "George Lusztig",
+   "lived": "b. 1946",
+   "field": "math",
+   "wiki": "George_Lusztig",
+   "born": "Born in Timișoara",
+   "line": "Reshaped representation theory; Shaw Prize (2014), Wolf Prize (2022).",
+   "links": [
+    {
+     "label": "MIT Mathematics",
+     "url": "https://math.mit.edu/directory/profile.html?pid=164"
+    }
+   ]
+  },
+  {
+   "id": "manolescu",
+   "name": "Ciprian Manolescu",
+   "lived": "b. 1978",
+   "field": "math",
+   "wiki": "Ciprian_Manolescu",
+   "line": "Disproved the century-old triangulation conjecture (2013).",
+   "links": [
+    {
+     "label": "Quanta Magazine",
+     "url": "https://www.quantamagazine.org/triangulation-conjecture-disproved-20150113/"
+    }
+   ]
+  },
+  {
+   "id": "dines",
+   "name": "Daniel Dines",
+   "lived": "b. 1972",
+   "field": "math",
+   "wiki": "Daniel_Dines",
+   "line": "Co-founded UiPath in Bucharest (2005), the company that made robotic process automation mainstream."
+  },
+  {
+   "id": "brancusi",
+   "name": "Constantin Brâncuși",
+   "lived": "1876–1957",
+   "field": "arts",
+   "wiki": "Constantin_Brâncuși",
+   "line": "Father of modern sculpture: Bird in Space, Endless Column, pure form over likeness."
+  },
+  {
+   "id": "enescu",
+   "name": "George Enescu",
+   "lived": "1881–1955",
+   "field": "arts",
+   "wiki": "George_Enescu",
+   "line": "Composer, violinist and teacher of Yehudi Menuhin; the Romanian Rhapsodies and the opera Œdipe."
+  },
+  {
+   "id": "lipatti",
+   "name": "Dinu Lipatti",
+   "lived": "1917–1950",
+   "field": "arts",
+   "wiki": "Dinu_Lipatti",
+   "line": "Pianist whose recordings are still a benchmark for Bach, Chopin and Mozart."
+  },
+  {
+   "id": "celibidache",
+   "name": "Sergiu Celibidache",
+   "lived": "1912–1996",
+   "field": "arts",
+   "wiki": "Sergiu_Celibidache",
+   "line": "Conductor of the Berlin and Munich Philharmonics; a phenomenology of music."
+  },
+  {
+   "id": "zamfir",
+   "name": "Gheorghe Zamfir",
+   "lived": "b. 1941",
+   "field": "arts",
+   "wiki": "Gheorghe_Zamfir",
+   "line": "Made the pan flute (nai) a world instrument."
+  },
+  {
+   "id": "eminescu",
+   "name": "Mihai Eminescu",
+   "lived": "1850–1889",
+   "field": "arts",
+   "wiki": "Mihai_Eminescu",
+   "line": "The national poet; set the shape of the modern Romanian language."
+  },
+  {
+   "id": "tzara",
+   "name": "Tristan Tzara",
+   "lived": "1896–1963",
+   "field": "arts",
+   "wiki": "Tristan_Tzara",
+   "line": "Co-founder of Dada, the root of much 20th-century avant-garde art."
+  },
+  {
+   "id": "ionesco",
+   "name": "Eugène Ionesco",
+   "lived": "1909–1994",
+   "field": "arts",
+   "wiki": "Eugène_Ionesco",
+   "born": "Born in Slatina",
+   "line": "A founder of the Theatre of the Absurd: The Bald Soprano, Rhinoceros."
+  },
+  {
+   "id": "eliade",
+   "name": "Mircea Eliade",
+   "lived": "1907–1986",
+   "field": "arts",
+   "wiki": "Mircea_Eliade",
+   "line": "Shaped the modern study of the history of religions."
+  },
+  {
+   "id": "cioran",
+   "name": "Emil Cioran",
+   "lived": "1911–1995",
+   "field": "arts",
+   "wiki": "Emil_Cioran",
+   "line": "Philosopher and aphorist, one of the great French prose stylists."
+  },
+  {
+   "id": "celan",
+   "name": "Paul Celan",
+   "lived": "1920–1970",
+   "field": "arts",
+   "wiki": "Paul_Celan",
+   "born": "Born in Cernăuți, then Romania",
+   "line": "A major postwar poet; Todesfuge."
+  },
+  {
+   "id": "wiesel",
+   "name": "Elie Wiesel",
+   "lived": "1928–2016",
+   "field": "arts",
+   "wiki": "Elie_Wiesel",
+   "born": "Born in Sighet",
+   "line": "Holocaust witness and author of Night; Nobel Peace Prize (1986)."
+  },
+  {
+   "id": "muller",
+   "name": "Herta Müller",
+   "lived": "b. 1953",
+   "field": "arts",
+   "wiki": "Herta_Müller",
+   "born": "Born in Nițchidorf, Banat",
+   "line": "Nobel Prize in Literature (2009)."
+  },
+  {
+   "id": "istrati",
+   "name": "Panait Istrati",
+   "lived": "1884–1935",
+   "field": "arts",
+   "wiki": "Panait_Istrati",
+   "line": "\"The Gorky of the Balkans\"; wrote in French, championed by Romain Rolland."
+  },
+  {
+   "id": "brauner",
+   "name": "Victor Brauner",
+   "lived": "1903–1966",
+   "field": "arts",
+   "wiki": "Victor_Brauner",
+   "line": "Surrealist painter in André Breton's Paris circle."
+  },
+  {
+   "id": "comaneci",
+   "name": "Nadia Comăneci",
+   "lived": "b. 1961",
+   "field": "sport",
+   "wiki": "Nadia_Comăneci",
+   "line": "First perfect 10 in Olympic gymnastics (Montreal, 1976); the scoreboard could only show 1.00."
+  },
+  {
+   "id": "karolyi",
+   "name": "Béla Károlyi",
+   "lived": "1942–2024",
+   "field": "sport",
+   "wiki": "Béla_Károlyi",
+   "born": "Born in Cluj",
+   "line": "Coached Comăneci, then built the US gymnastics programme.",
+   "note": "His legacy is controversial: athletes later described harsh training methods."
+  },
+  {
+   "id": "nastase",
+   "name": "Ilie Năstase",
+   "lived": "b. 1946",
+   "field": "sport",
+   "wiki": "Ilie_Năstase",
+   "line": "First world No. 1 in the ATP computer rankings (1973)."
+  },
+  {
+   "id": "halep",
+   "name": "Simona Halep",
+   "lived": "b. 1991",
+   "field": "sport",
+   "wiki": "Simona_Halep",
+   "line": "World No. 1; won Roland Garros (2018) and Wimbledon (2019)."
+  },
+  {
+   "id": "hagi",
+   "name": "Gheorghe Hagi",
+   "lived": "b. 1965",
+   "field": "sport",
+   "wiki": "Gheorghe_Hagi",
+   "line": "\"Maradona of the Carpathians\"; led Romania to the 1994 World Cup quarterfinal."
+  },
+  {
+   "id": "mungiu",
+   "name": "Cristian Mungiu",
+   "lived": "b. 1968",
+   "field": "sport",
+   "wiki": "Cristian_Mungiu",
+   "line": "Palme d'Or at Cannes (2007) for 4 Months, 3 Weeks and 2 Days, opening the Romanian New Wave to the world."
+  },
+  {
+   "id": "robinson",
+   "name": "Edward G. Robinson",
+   "lived": "1893–1973",
+   "field": "sport",
+   "wiki": "Edward_G._Robinson",
+   "born": "Born in Bucharest",
+   "line": "Hollywood screen legend of the gangster era."
+  },
+  {
+   "id": "weissmuller",
+   "name": "Johnny Weissmuller",
+   "lived": "1904–1984",
+   "field": "sport",
+   "wiki": "Johnny_Weissmuller",
+   "born": "Born in Banat, now Romania",
+   "line": "Five Olympic swimming golds, then Hollywood's Tarzan."
+  }
+ ],
+ "notes": [
+  {
+   "name": "Conrad Haas",
+   "text": "Austrian-born (1509–1576), so not on the cards. While serving in Sibiu he wrote a treatise describing multistage rockets, found in the Sibiu archives in 1961.",
+   "url": "https://en.wikipedia.org/wiki/Conrad_Haas"
+  }
+ ]
+}
