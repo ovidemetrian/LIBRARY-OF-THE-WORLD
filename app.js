@@ -98,8 +98,9 @@
     };
     step(0);
   }
-  const listenBar = (extra) => '<div class="listen-row"><button class="chip mini rate" aria-label="Reading speed">' + N.rate + "×</button>" + (extra || "") + "</div>";
-  // one round black speaker key, top-left corner, opposite the OVI STYLE badge
+  // the settings now live behind the gear key, so pages carry no settings row
+  const listenBar = () => "";
+  // the big round speaker key, right under the OVI STYLE badge where the thumb reaches
   const LB = document.getElementById("listen");
   if (LB) LB.addEventListener("click", () => { if (!N.page) return; if (N.speaking) stopReading(); else narrate(N.page.getParts(), N.page.done); });
   function paintListen() {
@@ -111,15 +112,40 @@
   function setRead(getParts, done) {
     N.page = { getParts, done };
     if (LB) LB.hidden = false;
-    const r = stage.querySelector(".rate");
-    if (r) r.addEventListener("click", () => { const R = [0.8, 0.9, 1, 1.15, 1.3]; N.rate = R[(R.indexOf(N.rate) + 1) % R.length]; store.set("library.rate", N.rate); r.textContent = N.rate + "×"; });
-    const k = stage.querySelector(".keep");
-    if (k) k.addEventListener("click", () => { N.keep = !N.keep; store.set("library.keep", N.keep); k.classList.toggle("on", N.keep); k.setAttribute("aria-pressed", N.keep); });
-    const vc = stage.querySelector(".voice");
-    if (vc) vc.addEventListener("click", () => { const list = voicesFor("en-US").slice(0, 8); if (!list.length) return toast("No English voice on this device");
-      const cur = englishVoice(), nx = list[(list.indexOf(cur) + 1) % list.length]; N.pick = nx.name; store.set("library.voice", N.pick); toast("Voice: " + nx.name); narrate([{ text: "This is how I read." }]); });
     paintListen();
   }
+
+  /* ---------- the gear: settings and information in one place ---------- */
+  const GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10.3 2.6h3.4l.5 2.6 1.7.9 2.4-1.1 2.4 2.4-1.1 2.4.9 1.7 2.6.5v3.4l-2.6.5-.9 1.7 1.1 2.4-2.4 2.4-2.4-1.1-1.7.9-.5 2.6h-3.4l-.5-2.6-1.7-.9-2.4 1.1-2.4-2.4 1.1-2.4-.9-1.7-2.6-.5v-3.4l2.6-.5.9-1.7-1.1-2.4 2.4-2.4 2.4 1.1 1.7-.9z"/><circle cx="12" cy="12" r="3.4"/></svg>';
+  const RATES = [0.8, 0.9, 1, 1.15, 1.3];
+  const GB = document.getElementById("gear");
+  const gearSheet = document.createElement("div");
+  gearSheet.className = "gear-sheet"; gearSheet.setAttribute("role", "dialog"); gearSheet.setAttribute("aria-modal", "true"); gearSheet.setAttribute("aria-label", "Settings and information");
+  document.body.append(gearSheet);
+  function paintGear() {
+    const v = englishVoice();
+    gearSheet.innerHTML = '<div class="gear-box"><div class="gear-head"><h2>Settings</h2><button type="button" class="gear-x" aria-label="Close">✕</button></div><div class="gear-body">' +
+      '<h3>Reading speed</h3><div class="seg">' + RATES.map(r => '<button type="button" class="seg-b' + (r === N.rate ? " on" : "") + '" data-rate="' + r + '">' + r + "×</button>").join("") + "</div>" +
+      '<h3>Voice</h3><div class="gear-row"><span class="gear-val">' + (N.on ? esc(v ? v.name : "Device default") : "Reading aloud is not available in this browser") + '</span>' +
+        (N.on ? '<button type="button" class="gear-b g-voice">Next voice</button>' : "") + "</div>" +
+      '<h3>Keep reading</h3><div class="gear-row"><span class="gear-val">Go on to the next card by itself, like an audiobook</span><button type="button" class="tog' + (N.keep ? " on" : "") + '" aria-pressed="' + N.keep + '"><i></i></button></div>' +
+      '<h3>Information</h3><button type="button" class="gear-b wide g-about">About the library and how it was made</button>' +
+      "</div></div>";
+  }
+  function openGear() { paintGear(); gearSheet.classList.add("open"); const x = gearSheet.querySelector(".gear-x"); if (x) x.focus({ preventScroll: true }); }
+  function closeGear() { gearSheet.classList.remove("open"); }
+  if (GB) { GB.innerHTML = GEAR; GB.addEventListener("click", openGear); }
+  gearSheet.addEventListener("click", e => {
+    const t = e.target.closest("button");
+    if (e.target === gearSheet || (t && t.classList.contains("gear-x"))) return closeGear();
+    if (!t) return;
+    if (t.dataset.rate) { N.rate = +t.dataset.rate; store.set("library.rate", N.rate); paintGear(); return; }
+    if (t.classList.contains("tog")) { N.keep = !N.keep; store.set("library.keep", N.keep); paintGear(); return; }
+    if (t.classList.contains("g-voice")) { const list = voicesFor("en-US").slice(0, 8); if (!list.length) return;
+      const cur = englishVoice(), nx = list[(list.indexOf(cur) + 1) % list.length]; N.pick = nx.name; store.set("library.voice", N.pick); paintGear(); narrate([{ text: "This is how I read." }]); return; }
+    if (t.classList.contains("g-about")) { closeGear(); if (window.oviAbout) window.oviAbout(); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && gearSheet.classList.contains("open")) closeGear(); });
 
   /* ---------- drawing ---------- */
   function view(html, dir) {
