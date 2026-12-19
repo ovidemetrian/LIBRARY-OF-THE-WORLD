@@ -102,7 +102,21 @@
   const listenBar = () => "";
   // the big round speaker key, right under the OVI STYLE badge where the thumb reaches
   const LB = document.getElementById("listen");
-  if (LB) LB.addEventListener("click", () => { if (!N.page) return; if (N.speaking) stopReading(); else narrate(N.page.getParts(), N.page.done); });
+  // tap: read / stop · press and hold: next voice (plays a short sample)
+  function nextVoice() {
+    if (!N.on) return toast("Reading aloud is not available in this browser");
+    const list = voicesFor("en-US").slice(0, 8); if (!list.length) return toast("No English voice on this device");
+    const cur = englishVoice(), nx = list[(list.indexOf(cur) + 1) % list.length];
+    N.pick = nx.name; store.set("library.voice", N.pick); stopReading(); toast("Voice: " + nx.name); narrate([{ text: "This is how I read." }]);
+  }
+  if (LB) {
+    let holdT = null, held = false;
+    const clearHold = () => { clearTimeout(holdT); holdT = null; LB.classList.remove("holding"); };
+    LB.addEventListener("pointerdown", () => { held = false; LB.classList.add("holding"); holdT = setTimeout(() => { held = true; clearHold(); if (navigator.vibrate) navigator.vibrate(30); nextVoice(); }, 650); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => LB.addEventListener(ev, clearHold));
+    LB.addEventListener("contextmenu", e => e.preventDefault());
+    LB.addEventListener("click", () => { if (held) { held = false; return; } if (!N.page) return; if (N.speaking) stopReading(); else narrate(N.page.getParts(), N.page.done); });
+  }
   function paintListen() {
     if (!LB) return;
     LB.classList.toggle("on", N.speaking);
@@ -123,14 +137,24 @@
   const gearSheet = document.createElement("div");
   gearSheet.className = "gear-sheet"; gearSheet.setAttribute("role", "dialog"); gearSheet.setAttribute("aria-modal", "true"); gearSheet.setAttribute("aria-label", "Settings and information");
   document.body.append(gearSheet);
+  let ABOUT = {}; try { ABOUT = JSON.parse(document.getElementById("about").textContent); } catch {}
   function paintGear() {
     const v = englishVoice();
-    gearSheet.innerHTML = '<div class="gear-box"><div class="gear-head"><h2>Settings</h2><button type="button" class="gear-x" aria-label="Close">✕</button></div><div class="gear-body">' +
-      '<h3>Reading speed</h3><div class="seg">' + RATES.map(r => '<button type="button" class="seg-b' + (r === N.rate ? " on" : "") + '" data-rate="' + r + '">' + r + "×</button>").join("") + "</div>" +
-      '<h3>Voice</h3><div class="gear-row"><span class="gear-val">' + (N.on ? esc(v ? v.name : "Device default") : "Reading aloud is not available in this browser") + '</span>' +
-        (N.on ? '<button type="button" class="gear-b g-voice">Next voice</button>' : "") + "</div>" +
-      '<h3>Keep reading</h3><div class="gear-row"><span class="gear-val">Go on to the next card by itself, like an audiobook</span><button type="button" class="tog' + (N.keep ? " on" : "") + '" aria-pressed="' + N.keep + '"><i></i></button></div>' +
-      '<h3>Information</h3><button type="button" class="gear-b wide g-about">About the library and how it was made</button>' +
+    const list = arr => "<ul>" + arr.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+    gearSheet.innerHTML = '<div class="gear-box"><div class="gear-head"><h2>Settings &amp; info</h2><button type="button" class="gear-x" aria-label="Close">✕</button></div><div class="gear-body">' +
+      (ABOUT.tagline ? '<p class="gear-lead">' + esc(ABOUT.tagline) + "</p>" : "") +
+      '<h3>Settings</h3>' +
+      '<div class="gear-set"><b>Reading speed</b><div class="seg">' + RATES.map(r => '<button type="button" class="seg-b' + (r === N.rate ? " on" : "") + '" data-rate="' + r + '">' + r + "×</button>").join("") + "</div></div>" +
+      '<div class="gear-set gear-row"><span class="gear-val"><b>Keep reading</b>Go on to the next card by itself, like an audiobook</span><button type="button" class="tog' + (N.keep ? " on" : "") + '" aria-pressed="' + N.keep + '" aria-label="Keep reading"><i></i></button></div>' +
+      '<div class="gear-set"><span class="gear-val"><b>Voice</b>' + (N.on ? "Now: " + esc(v ? v.name : "device default") + ". To change it, press and hold the 🔊 READ key." : "Reading aloud is not available in this browser.") + "</span></div>" +
+      '<h3>The keys</h3>' + list([
+        "🔊 READ: tap to hear the page, tap again to stop. Press and hold to change the voice.",
+        "⚙ This gear: settings and everything about the library.",
+        "BACK · SHARE · NEXT: move card to card and send what you are reading. A swipe or the arrow keys work too.",
+        "MADE BY OVI badge: drag it out of the way; tap it for how the app was made."]) +
+      (ABOUT.sections || []).map(sec => "<h3>" + esc(sec.h) + "</h3>" + (sec.p ? [].concat(sec.p).map(p => "<p>" + esc(p) + "</p>").join("") : "") + (sec.list ? list(sec.list) : "")).join("") +
+      (ABOUT.links && ABOUT.links.length ? '<h3>Links</h3><div class="gear-links">' + ABOUT.links.map(l => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>").join("") + "</div>" : "") +
+      (ABOUT.credit ? '<p class="gear-credit">' + ABOUT.credit + "</p>" : "") +
       "</div></div>";
   }
   function openGear() { paintGear(); gearSheet.classList.add("open"); const x = gearSheet.querySelector(".gear-x"); if (x) x.focus({ preventScroll: true }); }
@@ -142,10 +166,7 @@
     if (!t) return;
     if (t.dataset.rate) { N.rate = +t.dataset.rate; store.set("library.rate", N.rate); paintGear(); return; }
     if (t.classList.contains("tog")) { N.keep = !N.keep; store.set("library.keep", N.keep); paintGear(); return; }
-    if (t.classList.contains("g-voice")) { const list = voicesFor("en-US").slice(0, 8); if (!list.length) return;
-      const cur = englishVoice(), nx = list[(list.indexOf(cur) + 1) % list.length]; N.pick = nx.name; store.set("library.voice", N.pick); paintGear(); narrate([{ text: "This is how I read." }]); return; }
-    if (t.classList.contains("g-about")) { closeGear(); if (window.oviAbout) window.oviAbout(); }
-  });
+    });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && gearSheet.classList.contains("open")) closeGear(); });
 
   /* ---------- drawing ---------- */
@@ -172,9 +193,9 @@
       '<p class="foot">Design by <b>Ovi Demetrian</b> · Claude: main contributor and curator</p></div>' +
       keys({ t: "Info" }, { t: "Open shelf", glow: true }, { t: "Quiz" }));
     bindGo();
-    bindKeys({ go: openInfo }, { go: () => go("#/shelf/romanians") }, { go: () => go("#/quiz/romanians") });
+    bindKeys({ go: openGear }, { go: () => go("#/shelf/romanians") }, { go: () => go("#/quiz/romanians") });
     setRead(() => [{ text: "The Library of the World.", el: '[data-r="title"]' }, { text: stage.querySelector('[data-r="lead"]').textContent, el: '[data-r="lead"]' },
-      { text: "Shelves: " + Object.values(shelves).map(x => x.title + ", " + x.items.length + " cards").join(". ") + ". Press Open shelf to begin, and Listen on any card to hear it." }]);
+      { text: "Shelves: " + Object.values(shelves).map(x => x.title + ", " + x.items.length + " cards").join(". ") + ". Press Open shelf to begin, and the READ key on any card to hear it." }]);
   }
   function openInfo() { const b = document.getElementById("badge"); b.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); }
   function bindGo() { stage.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go))); }
