@@ -367,5 +367,10 @@
 
   window.addEventListener("hashchange", route);
   loadShelves().then(route).catch(() => { stage.innerHTML = '<section class="view"><div class="body"><h2>The library could not open.</h2><p>Check your connection and reload.</p></div></section>'; });
-  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  // updates land by themselves: check for a new version on every open, and reload once when it takes over
+  if ("serviceWorker" in navigator) {
+    const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {}));
+  }
 })();
