@@ -78,6 +78,7 @@
     document.body.classList.remove("about-open");
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
+  window.oviAbout = open; // other keys (like a settings gear) can open this page too
   closeBtn.addEventListener("click", close);
   wrap.addEventListener("click", e => { if (e.target === wrap) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && wrap.classList.contains("open")) close(); });
