@@ -115,3 +115,13 @@ textarea{height:34cqw;resize:none}
 .chip.mini{padding:1.4cqw 2.2cqw;font-size:2.4cqw}
 .chip.keep.on{background:var(--navy);border-color:#7fb0ff;box-shadow:0 0 2cqw rgba(108,198,255,.55)}
 .reading{background:rgba(255,210,63,.16);box-shadow:0 0 0 .5cqw rgba(255,210,63,.16);border-radius:1.2cqw;transition:background .3s}
+
+/* LISTEN: one round black key, top-left corner, opposite the OVI STYLE badge */
+#listen{position:fixed;top:4px;left:12px;z-index:30;width:46px;height:46px;padding:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 28%,#3a3c44 0%,#16171c 45%,#000 100%);border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 4px 0 #000,0 6px 12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .08s,box-shadow .08s}
+#listen[hidden]{display:none}
+#listen:active{transform:translateY(3px);box-shadow:0 1px 0 #000,0 2px 5px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
+#listen svg{width:30px;height:30px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+#listen.on{box-shadow:0 4px 0 #000,0 0 16px rgba(244,179,34,.85),0 0 30px rgba(255,90,90,.45),inset 0 1px 0 rgba(255,255,255,.18);animation:breathe 1.6s ease-in-out infinite}
+#listen.on svg{width:20px;height:20px;color:#ffd27a}
