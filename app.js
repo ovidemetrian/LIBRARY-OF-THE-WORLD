@@ -313,9 +313,9 @@
         "When you press Ask, the question goes to the AI you chose, in your own account, under that AI's own rules."]) +
       "<h3>" + G("Licence", "Licență") + "</h3>" + list(LANG === "ro" ? [
         "Rezumatele vin din Wikipedia, sub licența CC BY-SA 4.0, cu link spre articolul întreg.",
-        "Textul fișelor poate fi folosit liber la școală, cu menționarea Bibliotecii lumii."] : [
+        "Fișele pot fi copiate, distribuite și adaptate de oricine (CC BY 4.0), cu mențiunea: Biblioteca lumii, de Ovi Demetrian. Designul și codul: toate drepturile rezervate."] : [
         "Summaries come from Wikipedia under CC BY-SA 4.0, with a link to the full article.",
-        "Card text may be used freely in schools, credited to The Library of the World."]) +
+        "Anyone may copy, share and adapt the cards (CC BY 4.0), credited to The Library of the World, by Ovi Demetrian. Design and code: all rights reserved."]) +
       "<h3>" + G("Accessibility", "Accesibilitate") + "</h3>" + list(LANG === "ro" ? [
         "Orice pagină poate fi citită cu voce, cu viteza și vocea alese de tine.",
         "Merge cu tastatura și cu cititoarele de ecran; textul se mărește odată cu ecranul."] : [

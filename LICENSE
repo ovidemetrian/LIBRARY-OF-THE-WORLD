@@ -1,0 +1,46 @@
+The Library of the World
+Copyright (c) 2026 Ovidiu Demetrian (Ovi) / Media Content Delivery LLC.
+
+This repository has two parts, with two different sets of terms.
+
+1. THE SHELVES: FREE TO COPY AND SHARE, WITH CREDIT
+
+Applies to: the files in shelves/
+
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Anyone may copy, share, translate and adapt the shelves, in class or anywhere
+else, as long as they give credit, link to the license and say if they made
+changes. Suggested credit:
+
+  "The Library of the World, by Ovi Demetrian, CC BY 4.0"
+  https://ovidemetrian.github.io/LIBRARY-OF-THE-WORLD/
+
+A shelf you write yourself with Make a Shelf belongs to you.
+
+2. THE DESIGN AND THE CODE: ALL RIGHTS RESERVED
+
+Applies to: everything else in this repository, except the third-party
+material listed below.
+
+Published for viewing and for using the app. No license is granted to copy,
+modify, distribute, sublicense, sell, or create derivative works from the
+design or the code, in whole or in part, without prior written permission from
+the copyright holder. This includes use as training data for machine-learning
+or artificial-intelligence systems.
+
+Copying the repository on GitHub in order to propose a new shelf or a
+correction to this library is welcome. Other viewing and forking within GitHub
+is permitted to the extent required by GitHub's Terms of Service.
+
+THIRD-PARTY MATERIAL
+The following is the work of other authors and stays under its own license.
+Nothing above applies to it:
+  - qrcode.js: QR Code Generator for JavaScript, (c) 2009 Kazuhiko Arase (MIT)
+  - Article summaries shown live in the app: Wikipedia contributors
+    (CC BY-SA 4.0)
+
+For permission requests, contact the copyright holder via
+https://www.mediacontentdelivery.com

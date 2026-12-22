@@ -32,3 +32,8 @@ A library for every student, in every country: shelves of people and ideas worth
 
 Design by **Ovi Demetrian** · Media Content Delivery LLC, Phoenix · Claude: main contributor and curator
 QR codes: qrcode-generator by Kazuhiko Arase (MIT). Summaries: Wikipedia, CC BY-SA 4.0.
+
+## License
+**The shelves** (`shelves/`) are free to copy, share and adapt with credit: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: "The Library of the World, by Ovi Demetrian".
+
+**The design and the code** are © 2026 Ovidiu Demetrian (Ovi) / Media Content Delivery LLC. All rights reserved. See [LICENSE](LICENSE).
